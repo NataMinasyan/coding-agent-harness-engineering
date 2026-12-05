@@ -1,0 +1,6 @@
+# Ablation C: structured search / view / edit tools. Only change vs. baseline: the tool scripts
+# copied into the workspace (and the help text that describes them, added to the task prompt).
+# TODO (harness engineer, Day 4): write the scripts in src/harness_lab/tools/ and list them here.
+name: tools
+extends: baseline.yaml
+tools: [search, view, edit]

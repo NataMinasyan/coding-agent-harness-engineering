@@ -1,0 +1,10 @@
+# Second (smaller) experiment model.
+# TODO Day 1: copy the exact model ID from the build.nvidia.com model page, then write the date below.
+name: nemotron-lightning
+model_name: openai/REPLACE_WITH_EXACT_MODEL_ID
+pinned_on: null
+api_base_env: NVIDIA_BASE_URL
+api_key_env: NVIDIA_API_KEY
+requests_per_minute: 30
+model_kwargs:
+  temperature: 0.0

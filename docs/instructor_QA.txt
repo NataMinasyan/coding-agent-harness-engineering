@@ -1,0 +1,35 @@
+1. Do we have to train any new models or change the harness?
+
+No training is needed. You'll use at least two existing models through the free APIs in the project file, such as OpenRouter or build.nvidia.com.
+
+The harness is everything around the model: its instructions, its tools, how much it remembers and how many steps it gets. The main question is: if the model stays the same, how much does changing these things affect the results?
+
+You can start from the simple coding agent mini-swe-agent, or you can build your own harness from scratch, whichever you prefer. Either way, you then make versions that each change one thing. You need to change at least three things. For example:
+
+full conversation history vs. summarized history
+only terminal commands vs. proper "edit" and "search" tools
+more or fewer steps allowed
+adding a planning step at the start
+
+Then you run every version on the same tasks and compare the results.
+
+2. Do we choose which harnesses to evaluate, or are they given?
+
+It's up to you. You can use mini-swe-agent as your starting point or write your own harness from scratch. You also choose which models to use (at least two) and which things to change (at least three). Comparing with a bigger agent, OpenHands, is an optional extra.
+
+3. Should we evaluate on bugs from the NeMo Gym repository?
+
+No. NeMo Gym is just one tool you can use to run the tests. The tasks themselves are real GitHub issues from the SWE-rebench or SWE-bench-Live benchmarks, with at least 50 tasks. You can run them with NeMo Gym or with mini-swe-agent's own runner. Just don't use "SWE-bench Verified" for your main results. It's older, and models have probably already seen those tasks.
+
+4. How do we choose between the Docker and no-Docker tracks?
+
+Both tracks are fine, so it mainly depends on your computers. The GitHub tasks run inside Docker, so you need a machine that handles it well.
+
+Docker track: if one of you has a regular Windows or Linux computer that can run Docker. You'll work with the real GitHub issues.
+No-Docker track: if you don't. Colab doesn't support Docker, and newer Macs (M1, M2, M3) run these tasks very slowly. Instead, you use LiveCodeBench problems through NeMo Gym, plus at least 20 small coding tasks you create yourselves, each with tests.
+
+A quick way to decide: try installing Docker and running a simple container. If it works smoothly on someone's computer, go with the Docker track.
+
+5. Where do we start? 
+
+Start by running mini-swe-agent on a small example with a free model to see how a coding agent works, even if you plan to build your own, and then decide on your track and the three things you want to change.

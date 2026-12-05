@@ -1,0 +1,5 @@
+# Ablation B: more steps allowed. Only change vs. baseline: step_limit.
+name: budget-60
+extends: baseline.yaml
+agent:
+  step_limit: 60

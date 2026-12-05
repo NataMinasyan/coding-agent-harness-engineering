@@ -1,0 +1,11 @@
+diff --git a/textstats/tokenize.py b/textstats/tokenize.py
+index 44fdb6d..8c60c4e 100644
+--- a/textstats/tokenize.py
++++ b/textstats/tokenize.py
+@@ -7,4 +7,5 @@ _STRIP = string.punctuation + "“”‘’"
+ 
+ def words(text: str) -> list[str]:
+     """Lower-cased words of `text`, with surrounding punctuation removed."""
+-    return [token.strip(_STRIP).lower() for token in text.split(" ")]
++    stripped = (token.strip(_STRIP).lower() for token in text.split())
++    return [word for word in stripped if word]

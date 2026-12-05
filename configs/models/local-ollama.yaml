@@ -1,0 +1,8 @@
+# Local model for debugging. Costs no API quota. Never use for reported results.
+name: local-ollama
+model_name: ollama_chat/gemma4:latest   # litellm "<provider>/<model id>"
+api_base_env: OLLAMA_BASE_URL            # name of the .env variable, not the value
+api_key_env: null
+requests_per_minute: 0                   # 0 = no throttling
+model_kwargs:
+  temperature: 0.0

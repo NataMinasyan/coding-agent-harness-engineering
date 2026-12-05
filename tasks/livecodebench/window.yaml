@@ -1,0 +1,11 @@
+# LiveCodeBench date window (ADR 0001). Fill in on Day 2-3, after the models are pinned.
+# Only problems released AFTER both models' training cutoffs, to avoid contamination.
+models:
+  nemotron-ultra: {training_cutoff: null, source: null}       # cutoff date + where we found it
+  nemotron-lightning: {training_cutoff: null, source: null}
+release_date_from: null      # >= the later of the cutoffs
+release_date_to: null
+filters:
+  platforms: null            # e.g. [leetcode, codeforces, atcoder]
+  difficulty: null           # e.g. [easy, medium]
+target_size: 50              # minimum; frozen in problem_ids.txt on Day 3

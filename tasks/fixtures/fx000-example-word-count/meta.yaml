@@ -1,0 +1,7 @@
+example: true                 # template fixture: excluded from experiments, used by tests
+source: hand-written for harness-lab (not from a public repo)
+license: MIT (ours)
+difficulty: easy              # easy | medium | hard
+files_touched:                # files the reference fix changes (for the wrong_file label)
+  - textstats/tokenize.py
+notes: One-line fix in tokenize.py. A fix in stats.py can also pass, which counts as resolved.

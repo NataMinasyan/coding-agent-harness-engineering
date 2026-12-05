@@ -1,0 +1,2 @@
+# Packages available to the AGENT inside its workspace (separate from our .venv). Pin exact versions.
+pytest==8.4.2

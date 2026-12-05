@@ -1,0 +1,123 @@
+# Baseline harness: mini-swe-agent 2.4.6's text-based bash-only agent (config/mini_textbased.yaml),
+# adapted to our workspaces. Every other harness config "extends" this file and changes ONE thing.
+name: baseline
+extends: null
+agent_class: default        # default | planning (see src/harness_lab/agents/)
+tools: []                   # extra CLI tools copied into the workspace (see src/harness_lab/tools/)
+
+agent:
+  step_limit: 30            # ablation B changes this
+  cost_limit: 0             # 0 = off; free models report no cost
+  wall_time_limit_seconds: 1200
+  system_template: |
+    You are a helpful assistant that can interact with a computer.
+
+    Your response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).
+    Include a THOUGHT section before your command where you explain your reasoning process.
+    Format your response as shown in <format_example>.
+
+    <format_example>
+    Your reasoning and analysis here. Explain why you want to perform the action.
+
+    ```mswea_bash_command
+    your_command_here
+    ```
+    </format_example>
+
+    Failure to follow these rules will cause your response to be rejected.
+  instance_template: |
+    Please solve this issue: {{task}}
+
+    The repository is in your current working directory. You can execute bash commands and edit files to implement the necessary changes.
+    {% if tools_help %}
+    {{tools_help}}
+    {% endif %}
+    ## Recommended Workflow
+
+    This workflow should be done step-by-step so that you can iterate on your changes and any possible problems.
+
+    1. Analyze the codebase by finding and reading relevant files
+    2. Create a script to reproduce the issue
+    3. Edit the source code to resolve the issue
+    4. Verify your fix works by running your script again
+    5. Test edge cases to ensure your fix is robust
+    6. Submit your changes and finish your work by issuing the following command: `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`.
+       Do not combine it with any other command. <important>After this command, you cannot continue working on this task.</important>
+
+    ## Important Rules
+
+    1. Every response must contain exactly one action
+    2. The action must be enclosed in triple backticks
+    3. Directory or environment variable changes are not persistent. Every action is executed in a new subshell that starts in the repository root.
+    4. Use `python` to run Python; `pytest` is installed.
+
+    <system_information>
+    {{system}} {{release}} {{machine}}
+    </system_information>
+
+    ## Useful command examples
+
+    ### Create a new file:
+
+    ```mswea_bash_command
+    cat <<'EOF' > newfile.py
+    hello = "world"
+    print(hello)
+    EOF
+    ```
+
+    ### Edit files with sed:
+    {% if system == "Darwin" %}
+    <important>
+    You are on MacOS. Use `sed -i ''` instead of `sed -i`.
+    </important>
+    {% endif %}
+    ```mswea_bash_command
+    sed -i '' 's/old_string/new_string/g' filename.py
+    ```
+
+    ### View file content:
+
+    ```mswea_bash_command
+    nl -ba filename.py | sed -n '10,20p'
+    ```
+
+environment:
+  timeout: 60               # seconds per command
+
+model:
+  observation_template: |
+    {% if output.exception_info -%}
+    <exception>{{output.exception_info}}</exception>
+    {% endif -%}
+    <returncode>{{output.returncode}}</returncode>
+    {% if output.output | length < 10000 -%}
+    <output>
+    {{ output.output -}}
+    </output>
+    {%- else -%}
+    <warning>
+    The output of your last command was too long.
+    Please try a different command that produces less output.
+    </warning>
+    <output_head>
+    {{ output.output[:5000] }}
+    </output_head>
+    <output_tail>
+    {{ output.output[-5000:] }}
+    </output_tail>
+    {%- endif -%}
+  format_error_template: |
+    {% if finish_reason is defined and finish_reason == "length" -%}
+    Your previous response was cut off by the output token limit. Respond more concisely with exactly one action.
+    {%- else -%}
+    Format error: {{error}}
+
+    Please always provide EXACTLY ONE action in triple backticks, like this:
+
+    ```mswea_bash_command
+    <action>
+    ```
+
+    If you have finished, submit with `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`.
+    {%- endif %}

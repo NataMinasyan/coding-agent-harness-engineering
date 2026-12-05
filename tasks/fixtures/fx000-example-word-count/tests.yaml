@@ -1,0 +1,11 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests (hidden_tests/): must fail before the fix, pass after
+  - tests/test_whitespace.py::test_repeated_spaces_are_not_words
+  - tests/test_whitespace.py::test_newlines_and_tabs_separate_words
+  - tests/test_whitespace.py::test_lone_punctuation_is_not_a_word
+  - tests/test_whitespace.py::test_average_ignores_blank_tokens
+pass_to_pass:   # existing tests in repo/: must pass before and after
+  - tests/test_stats.py::test_word_count_simple
+  - tests/test_stats.py::test_punctuation_is_stripped
+  - tests/test_stats.py::test_average_word_length
+  - tests/test_stats.py::test_empty_text

@@ -1,0 +1,11 @@
+# Ablation A: a planning step at the start. Only change vs. baseline: the agent class.
+# The planning agent makes one extra model call before the loop, asking for a plan (no command),
+# and puts that plan into the conversation. The planning call counts toward the step limit.
+name: planning
+extends: baseline.yaml
+agent_class: planning
+agent:
+  planning_template: |
+    Before running any command, write a short numbered plan (3-7 steps) for how you will solve this issue:
+    which files you expect to inspect, how you will reproduce the bug, and how you will verify the fix.
+    Do NOT include a bash code block in this answer. Only the plan.

@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Python
+.venv/
+.task-env/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Model-call cache: shared as a zip, not through git (see ADR 0001)
+cache/
+
+# mini-swe-agent's config folder, redirected into the repo so personal settings are never loaded
+.mswea/
+
+# Scratch output of smoke runs
+results/_smoke/
+
+.DS_Store
+.ipynb_checkpoints/
