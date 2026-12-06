@@ -1,0 +1,6 @@
+source: hand-written for harness-lab (not from a public repo)
+license: MIT (ours)
+difficulty: easy
+files_touched:
+  - inventory/store.py
+notes: One-character fix in store.py (< becomes <=).

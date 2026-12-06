@@ -1,0 +1,9 @@
+diff --git a/inventory/store.py b/inventory/store.py
+--- a/inventory/store.py
++++ b/inventory/store.py
+@@ -15,3 +15,3 @@ class Inventory:
+         return sorted(
+-            n for n, i in self._items.items() if i["qty"] < i["reorder_level"]
++            n for n, i in self._items.items() if i["qty"] <= i["reorder_level"]
+         )
+         
