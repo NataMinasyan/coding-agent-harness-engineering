@@ -54,7 +54,7 @@ results/<date>_<model>_<harness>_<tasks>_run<k>/
 | `src/harness_lab/taxonomy.py` | first-pass automatic failure labels |
 | `src/harness_lab/run.py` | the runner (`hl-run`) |
 | `tasks/fixtures/` | our hand-made tasks; format and checklist in its README |
-| `tasks/livecodebench/` | date window + frozen problem id list (adapter TODO) |
+| `tasks/livecodebench/` | date window + frozen problem id list; data via `uv run python scripts/livecodebench.py fetch` |
 | `analysis/summarize.py` | resolve rates with 95% bootstrap CIs, cost, failure mix |
 
 ## Harness variants (each changes ONE thing vs. `baseline`)
@@ -77,9 +77,9 @@ results/<date>_<model>_<harness>_<tasks>_run<k>/
 | Ablation C `tools` (search/view/edit) | working, tested |
 | Ablation D `compact-summary`, `compact-mask` (context management) | working, tested |
 | Example fixture `fx000` | valid; excluded from experiments |
-| Model IDs for Nemotron | **TODO Day 1**: pin exact IDs in `configs/models/` |
+| Model IDs for Nemotron | pinned 2026-12-09 from the live catalog; free-tier access and rate limits **not yet checked with a key** |
 | Fixtures | fx101–fx112 valid (12); fx001 on `fixtures-sona`; **TODO**: ≥ 20 total |
-| LiveCodeBench adapter | **TODO**: open question in the ADR |
+| LiveCodeBench adapter | working (own grader, no NeMo Gym); 60 problems frozen; **contamination caveat** in `tasks/livecodebench/window.yaml` |
 
 ## Rules (from the course guideline and the ADR)
 
