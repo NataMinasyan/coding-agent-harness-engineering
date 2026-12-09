@@ -1,0 +1,55 @@
+#!/usr/bin/env python
+"""view: show a file with line numbers, a window at a time, or list a directory.
+
+    view PATH [START [END]]
+"""
+
+import os
+import sys
+
+WINDOW = 100
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__.strip())
+        return 0 if argv else 2
+    path = argv[0]
+    if os.path.isdir(path):
+        for dirpath, dirnames, filenames in os.walk(path):
+            dirnames[:] = sorted(d for d in dirnames if not d.startswith(".") and d != "__pycache__")
+            depth = os.path.relpath(dirpath, path).count(os.sep) + (dirpath != path)
+            if depth > 2:
+                dirnames[:] = []
+                continue
+            for name in sorted(filenames):
+                print(os.path.relpath(os.path.join(dirpath, name)))
+        return 0
+    if not os.path.isfile(path):
+        print(f"File not found: {path}")
+        return 2
+    try:
+        with open(path, encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
+    except UnicodeDecodeError:
+        print(f"{path} is not a text file")
+        return 2
+    try:
+        start = int(argv[1]) if len(argv) > 1 else 1
+        end = int(argv[2]) if len(argv) > 2 else start + WINDOW - 1
+    except ValueError:
+        print("START and END must be line numbers")
+        return 2
+    start = max(1, start)
+    end = min(len(lines), end, start + WINDOW * 3 - 1)  # hard cap: 300 lines per call
+    print(f"[{path}: lines {start}-{end} of {len(lines)}]")
+    width = len(str(end))
+    for n in range(start, end + 1):
+        print(f"{n:>{width}}  {lines[n - 1]}")
+    if end < len(lines):
+        print(f"[... {len(lines) - end} more lines. `view {path} {end + 1}` to continue]")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
