@@ -1,0 +1,13 @@
+diff --git a/paginate/paginator.py b/paginate/paginator.py
+index dbf419d..1d123d6 100644
+--- a/paginate/paginator.py
++++ b/paginate/paginator.py
+@@ -15,7 +15,7 @@ class Paginator:
+ 
+     @property
+     def num_pages(self) -> int:
+-        return self.count // self.per_page
++        return -(-self.count // self.per_page)  # ceiling division: a partial last page counts
+ 
+     def page(self, number: int) -> Page:
+         if number < 1 or number > self.num_pages:

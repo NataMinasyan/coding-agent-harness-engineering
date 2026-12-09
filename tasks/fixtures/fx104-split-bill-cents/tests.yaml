@@ -1,0 +1,15 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_split_cents.py::test_hundred_three_ways
+  - tests/test_split_cents.py::test_two_hundred_three_ways
+  - tests/test_split_cents.py::test_shares_add_up[10.00-7]
+  - tests/test_split_cents.py::test_shares_add_up[0.05-3]
+  - tests/test_split_cents.py::test_shares_add_up[1234.56-11]
+  - tests/test_split_cents.py::test_shares_add_up[99.99-4]
+  - tests/test_split_cents.py::test_invoice_shares_add_up
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_invoicing.py::test_to_money_rounds_half_up
+  - tests/test_invoicing.py::test_even_split
+  - tests/test_invoicing.py::test_single_person_pays_all
+  - tests/test_invoicing.py::test_no_people
+  - tests/test_invoicing.py::test_invoice_total_with_tax

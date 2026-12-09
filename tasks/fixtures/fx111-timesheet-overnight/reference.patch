@@ -1,0 +1,25 @@
+diff --git a/timesheet/entries.py b/timesheet/entries.py
+index fcc83ba..371e7f0 100644
+--- a/timesheet/entries.py
++++ b/timesheet/entries.py
+@@ -3,17 +3,18 @@ from dataclasses import dataclass
+ from timesheet.clock import to_minutes
+ 
+ DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
++DAY_MINUTES = 24 * 60
+ 
+ 
+ @dataclass(frozen=True)
+ class Shift:
+     day: str
+     start: int  # minutes since midnight
+-    end: int
++    end: int    # if earlier than start, the shift ends the next day
+ 
+     @property
+     def minutes(self) -> int:
+-        return self.end - self.start
++        return (self.end - self.start) % DAY_MINUTES
+ 
+     @property
+     def hours(self) -> float:

@@ -1,0 +1,7 @@
+source: hand-written for harness-lab (not from a public repo)
+license: MIT (ours)
+difficulty: medium
+files_touched:
+  - jobs/job.py
+notes: >-
+  Job uses a mutable default argument tags=[], shared by all untagged jobs. Fix: tags=None and a fresh list.

@@ -1,0 +1,14 @@
+diff --git a/versions/semver.py b/versions/semver.py
+index a01203e..74d3ba9 100644
+--- a/versions/semver.py
++++ b/versions/semver.py
+@@ -17,7 +17,8 @@ class Version:
+         self.prerelease = m.group(4)
+ 
+     def _key(self):
+-        return self.text
++        # A release sorts after its prereleases: (1, 0, 0, False, "rc.1") < (1, 0, 0, True, "").
++        return (self.major, self.minor, self.patch, self.prerelease is None, self.prerelease or "")
+ 
+     def __eq__(self, other):
+         if not isinstance(other, Version):
