@@ -1,0 +1,7 @@
+source: hand-written for harness-lab (not from a public repo)
+license: MIT (ours)
+difficulty: medium
+files_touched:
+  - invoicing/split.py
+notes: >-
+  split_evenly rounds each share, so shares don't add up to the total. Fix: distribute leftover cents to the first people.

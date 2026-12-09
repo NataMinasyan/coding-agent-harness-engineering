@@ -1,0 +1,21 @@
+diff --git a/ledger/parser.py b/ledger/parser.py
+index 7e1616a..caf1f34 100644
+--- a/ledger/parser.py
++++ b/ledger/parser.py
+@@ -1,5 +1,6 @@
+ """Read ledger exports: a header line, then date,description,category,amount."""
+ 
++import csv
+ from decimal import Decimal, InvalidOperation
+ 
+ from ledger.models import Entry
+@@ -12,7 +13,8 @@ class LedgerError(ValueError):
+ 
+ 
+ def parse_line(line: str, lineno: int) -> Entry:
+-    parts = [p.strip() for p in line.split(",")]
++    (row,) = csv.reader([line], skipinitialspace=True)
++    parts = [p.strip() for p in row]
+     if len(parts) != len(FIELDS):
+         raise LedgerError(f"line {lineno}: expected {len(FIELDS)} fields, got {len(parts)}")
+     date, description, category, amount = parts

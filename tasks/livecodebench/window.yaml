@@ -1,11 +1,29 @@
-# LiveCodeBench date window (ADR 0001). Fill in on Day 2-3, after the models are pinned.
-# Only problems released AFTER both models' training cutoffs, to avoid contamination.
+# LiveCodeBench date window (ADR 0001). Read by scripts/livecodebench.py select.
+#
+# CONTAMINATION CAVEAT (found 2026-12-09): no window is after both models' cutoffs.
+# The newest LCB release (release_v6, the last one; dataset unchanged since 2025-06-05) ends on
+# 2025-04-06. Both Nemotron models still in the build.nvidia.com catalog have a September 2025
+# pretraining cutoff, and their model cards list "Synthetic LiveCodeBench" data in post-training.
+# So we take the NEWEST problems available and report LCB results as possibly contaminated.
+# Same-model harness comparisons are less affected than absolute scores; the hand-made
+# fixtures are the contamination-free evidence. Must go in the report's Limitations.
 models:
-  nemotron-ultra: {training_cutoff: null, source: null}       # cutoff date + where we found it
-  nemotron-lightning: {training_cutoff: null, source: null}
-release_date_from: null      # >= the later of the cutoffs
-release_date_to: null
+  nemotron-ultra:
+    training_cutoff: 2025-09     # pretraining; post-training data to 2026-05
+    source: https://huggingface.co/nvidia (Nemotron 3 Ultra model card, "Training/Data cutoff")
+  nemotron-lightning:
+    training_cutoff: 2025-09     # pretraining; post-training data to 2026-05
+    source: https://huggingface.co/nvidia (Nemotron 3.5 Lightning model card)
+release_date_from: 2025-01-01    # only test6.jsonl (release_v6's new problems): the newest LCB has
+release_date_to: 2025-04-06
 filters:
-  platforms: null            # e.g. [leetcode, codeforces, atcoder]
-  difficulty: null           # e.g. [easy, medium]
-target_size: 50              # minimum; frozen in problem_ids.txt on Day 3
+  platforms: null                # test6 has atcoder (112) and leetcode (63), no codeforces
+  difficulty: [easy, medium]     # 95 of 175; "hard" is mostly out of reach for free models
+exclude:                         # problems with broken or ambiguous tests (LCB ERRATA, HF discussion #15)
+  - arc192_b
+  - arc190_a
+  - abc392_d
+  - abc392_f
+  - arc191_c
+sample_size: 60                  # spread evenly over the date-sorted candidates; >= 50 required
+target_size: 50

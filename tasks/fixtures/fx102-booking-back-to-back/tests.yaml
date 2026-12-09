@@ -1,0 +1,11 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_back_to_back.py::test_book_on_checkout_day
+  - tests/test_back_to_back.py::test_book_ending_on_checkin_day
+  - tests/test_back_to_back.py::test_available_on_checkout_day
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_hotel.py::test_overlapping_stay_is_refused
+  - tests/test_hotel.py::test_same_dates_are_refused
+  - tests/test_hotel.py::test_stay_inside_another_is_refused
+  - tests/test_hotel.py::test_other_room_is_fine
+  - tests/test_hotel.py::test_checkout_must_follow_checkin

@@ -1,0 +1,20 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_bool_env.py::test_false_spellings[false]
+  - tests/test_bool_env.py::test_false_spellings[False]
+  - tests/test_bool_env.py::test_false_spellings[FALSE]
+  - tests/test_bool_env.py::test_false_spellings[0]
+  - tests/test_bool_env.py::test_false_spellings[no]
+  - tests/test_bool_env.py::test_false_spellings[off]
+  - tests/test_bool_env.py::test_turning_off_a_true_default
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_config.py::test_defaults
+  - tests/test_config.py::test_int_override
+  - tests/test_config.py::test_string_override
+  - tests/test_config.py::test_bool_override_true[1]
+  - tests/test_config.py::test_bool_override_true[true]
+  - tests/test_config.py::test_bool_override_true[True]
+  - tests/test_config.py::test_bool_override_true[yes]
+  - tests/test_config.py::test_bool_override_true[ON]
+  - tests/test_config.py::test_bad_int_raises
+  - tests/test_config.py::test_unrelated_variables_ignored

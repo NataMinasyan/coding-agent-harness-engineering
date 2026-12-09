@@ -1,0 +1,15 @@
+diff --git a/jobs/job.py b/jobs/job.py
+index 0910115..61cb325 100644
+--- a/jobs/job.py
++++ b/jobs/job.py
+@@ -1,8 +1,8 @@
+ class Job:
+-    def __init__(self, name: str, priority: int = 0, tags: list[str] = []):
++    def __init__(self, name: str, priority: int = 0, tags: list[str] | None = None):
+         self.name = name
+         self.priority = priority
+-        self.tags = tags
++        self.tags = list(tags) if tags else []
+ 
+     def tag(self, label: str) -> None:
+         if label not in self.tags:

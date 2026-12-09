@@ -26,6 +26,7 @@ fx001-csv-header-off-by-one/
 - [ ] Pass-to-pass tests are existing tests that a careless fix could break.
 - [ ] Only the standard library and pytest (the agent's `.task-env` has nothing else).
 - [ ] Public code only; `meta.yaml` records the source repo + commit and its licence.
+- [ ] Parametrized test ids have no spaces (use `ids=[...]`): the evaluator reads ids up to the first space.
 - [ ] `make validate-fixtures` prints `OK` for it.
 
 ## Fastest realistic source

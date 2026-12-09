@@ -1,0 +1,12 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_pipes.py::test_pipe_in_cell_is_escaped_and_aligned
+  - tests/test_pipes.py::test_pipe_in_header
+  - tests/test_pipes.py::test_pipe_from_csv
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_render.py::test_basic_table
+  - tests/test_render.py::test_alignment
+  - tests/test_render.py::test_wrong_row_length
+  - tests/test_render.py::test_from_dicts
+  - tests/test_render.py::test_from_csv
+  - tests/test_render.py::test_newlines_flattened

@@ -1,8 +1,8 @@
 # Second (smaller) experiment model.
-# TODO Day 1: copy the exact model ID from the build.nvidia.com model page, then write the date below.
+# ID checked in the live catalog (GET https://integrate.api.nvidia.com/v1/models) on the date below.
 name: nemotron-lightning
-model_name: openai/REPLACE_WITH_EXACT_MODEL_ID
-pinned_on: null
+model_name: openai/nvidia/nemotron-3.5-lightning-30b-a3b
+pinned_on: 2026-12-09
 api_base_env: NVIDIA_BASE_URL
 api_key_env: NVIDIA_API_KEY
 requests_per_minute: 30

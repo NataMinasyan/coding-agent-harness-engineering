@@ -1,0 +1,11 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_recency.py::test_get_marks_key_as_recently_used
+  - tests/test_recency.py::test_hot_key_survives_many_inserts
+  - tests/test_recency.py::test_memoize_keeps_hot_argument
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_cache.py::test_evicts_oldest_when_unused
+  - tests/test_cache.py::test_put_existing_key_refreshes_it
+  - tests/test_cache.py::test_stats
+  - tests/test_cache.py::test_bad_capacity
+  - tests/test_cache.py::test_memoize_caches
