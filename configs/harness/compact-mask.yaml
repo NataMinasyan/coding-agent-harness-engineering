@@ -1,0 +1,10 @@
+# Ablation D: context management, observation masking. Only change vs. baseline: the agent class.
+# Once the history sent to the model passes trigger_chars, older command OUTPUTS are replaced by a
+# placeholder; the agent's own commands and reasoning stay. No extra model call.
+name: compact-mask
+extends: baseline.yaml
+agent_class: compaction
+agent:
+  compaction_strategy: mask
+  trigger_chars: 24000
+  keep_last: 6
