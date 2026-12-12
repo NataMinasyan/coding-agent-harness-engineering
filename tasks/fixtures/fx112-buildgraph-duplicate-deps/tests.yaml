@@ -1,0 +1,12 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_duplicate_deps.py::test_dependency_repeated_through_group
+  - tests/test_duplicate_deps.py::test_dependency_listed_twice
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_buildgraph.py::test_simple_order
+  - tests/test_buildgraph.py::test_diamond
+  - tests/test_buildgraph.py::test_groups_expand
+  - tests/test_buildgraph.py::test_real_cycle_is_reported
+  - tests/test_buildgraph.py::test_cycle_with_repeated_dependency_is_reported
+  - tests/test_buildgraph.py::test_unknown_group
+  - tests/test_buildgraph.py::test_dependents

@@ -1,0 +1,22 @@
+diff --git a/appconfig/coerce.py b/appconfig/coerce.py
+index 39e1703..da675df 100644
+--- a/appconfig/coerce.py
++++ b/appconfig/coerce.py
+@@ -1,7 +1,16 @@
++_TRUE = {"1", "true", "yes", "on"}
++_FALSE = {"0", "false", "no", "off"}
++
++
+ def coerce(value: str, like):
+     """Convert an environment variable string to the type of the default value `like`."""
+     if isinstance(like, bool):  # before int: bool is a subclass of int
+-        return bool(value)
++        word = value.strip().lower()
++        if word in _TRUE:
++            return True
++        if word in _FALSE:
++            return False
++        raise ValueError(f"not a boolean: {value!r}")
+     if isinstance(like, int):
+         return int(value)
+     return value

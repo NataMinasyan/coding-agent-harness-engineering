@@ -1,0 +1,11 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_accents.py::test_accents_are_transliterated
+  - tests/test_accents.py::test_post_url_with_accents
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_blog.py::test_basic_slug
+  - tests/test_blog.py::test_punctuation_collapses
+  - tests/test_blog.py::test_max_length_no_trailing_dash
+  - tests/test_blog.py::test_post_url
+  - tests/test_blog.py::test_unique_slug
+  - tests/test_blog.py::test_summary

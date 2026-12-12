@@ -1,0 +1,10 @@
+# Ablation D: context management, LLM summary. Only change vs. baseline: the agent class.
+# Once the history sent to the model passes trigger_chars, older steps are replaced by a summary
+# written by the same model (one extra call, not counted as a step). See agents/compaction.py.
+name: compact-summary
+extends: baseline.yaml
+agent_class: compaction
+agent:
+  compaction_strategy: summarize
+  trigger_chars: 24000
+  keep_last: 6

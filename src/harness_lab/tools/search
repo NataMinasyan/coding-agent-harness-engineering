@@ -1,0 +1,97 @@
+#!/usr/bin/env python
+"""search: find text in the repository, or find files by name. Output is capped so it never floods the context.
+
+    search PATTERN [PATH] [--glob GLOB] [-i] [--regex]
+    search --files NAME_SUBSTRING [PATH]
+"""
+
+import argparse
+import fnmatch
+import os
+import re
+import sys
+
+MAX_MATCHES = 50
+MAX_LINE = 200
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "node_modules", ".venv", "venv", ".mypy_cache"}
+
+
+def walk(root):
+    if os.path.isfile(root):
+        yield root
+        return
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+        for name in sorted(filenames):
+            yield os.path.join(dirpath, name)
+
+
+def rel(path):
+    return os.path.relpath(path)
+
+
+def main(argv):
+    p = argparse.ArgumentParser(prog="search", add_help=True)
+    p.add_argument("pattern", nargs="?")
+    p.add_argument("path", nargs="?", default=".")
+    p.add_argument("--glob", help="only files matching this glob, e.g. '*.py'")
+    p.add_argument("-i", action="store_true", help="case-insensitive")
+    p.add_argument("--regex", action="store_true", help="treat PATTERN as a Python regex (default: plain text)")
+    p.add_argument("--files", metavar="NAME", help="list files whose path contains NAME")
+    a = p.parse_args(argv)
+
+    if a.files is not None:
+        root = a.pattern or a.path  # `search --files foo src/` puts src/ in the first slot
+        hits = [rel(f) for f in walk(root) if a.files.lower() in rel(f).lower()]
+        for h in hits[:MAX_MATCHES]:
+            print(h)
+        if len(hits) > MAX_MATCHES:
+            print(f"... {len(hits) - MAX_MATCHES} more files. Narrow the name or the path.")
+        if not hits:
+            print(f"No files matching '{a.files}' under {root}")
+        return 0 if hits else 1
+
+    if not a.pattern:
+        p.error("PATTERN is required (or use --files NAME)")
+    flags = re.IGNORECASE if a.i else 0
+    try:
+        rx = re.compile(a.pattern if a.regex else re.escape(a.pattern), flags)
+    except re.error as e:
+        print(f"Invalid regex: {e}")
+        return 2
+    if not os.path.exists(a.path):
+        print(f"Path not found: {a.path}")
+        return 2
+
+    shown = total = 0
+    files_with_hits = set()
+    for f in walk(a.path):
+        if a.glob and not fnmatch.fnmatch(os.path.basename(f), a.glob):
+            continue
+        try:
+            with open(f, encoding="utf-8") as fh:
+                lines = fh.readlines()
+        except (UnicodeDecodeError, OSError):
+            continue  # binary or unreadable
+        for n, line in enumerate(lines, 1):
+            if rx.search(line):
+                total += 1
+                files_with_hits.add(f)
+                if shown < MAX_MATCHES:
+                    text = line.rstrip("\n")
+                    if len(text) > MAX_LINE:
+                        text = text[:MAX_LINE] + " ..."
+                    print(f"{rel(f)}:{n}: {text}")
+                    shown += 1
+    if total == 0:
+        print(f"No matches for '{a.pattern}' under {a.path}")
+        return 1
+    if total > shown:
+        print(f"... {total - shown} more matches in {len(files_with_hits)} files. Narrow the pattern, path or --glob.")
+    else:
+        print(f"[{total} matches in {len(files_with_hits)} files]")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

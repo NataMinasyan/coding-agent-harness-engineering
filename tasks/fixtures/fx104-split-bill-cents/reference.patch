@@ -1,0 +1,24 @@
+diff --git a/invoicing/split.py b/invoicing/split.py
+index a5f48f3..0c3239c 100644
+--- a/invoicing/split.py
++++ b/invoicing/split.py
+@@ -1,12 +1,14 @@
+ from decimal import Decimal
+ 
+-from invoicing.money import to_money
++from invoicing.money import CENT, to_money
+ 
+ 
+ def split_evenly(total, people: int) -> list[Decimal]:
+-    """Split `total` between `people` as evenly as possible."""
++    """Split `total` between `people` as evenly as possible.
++
++    Shares always add up to `total`; leftover cents go to the first people, one each."""
+     if people < 1:
+         raise ValueError("need at least one person")
+-    total = to_money(total)
+-    share = to_money(total / people)
+-    return [share] * people
++    cents = int(to_money(total) / CENT)
++    base, extra = divmod(cents, people)
++    return [Decimal(base + (1 if i < extra else 0)) * CENT for i in range(people)]

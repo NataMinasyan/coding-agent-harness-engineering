@@ -1,0 +1,12 @@
+diff --git a/cachelib/lru.py b/cachelib/lru.py
+index e26b67d..fd40522 100644
+--- a/cachelib/lru.py
++++ b/cachelib/lru.py
+@@ -20,6 +20,7 @@ class LRUCache:
+         if value is _MISSING:
+             self.stats.misses += 1
+             return default
++        self._data.move_to_end(key)
+         self.stats.hits += 1
+         return value
+ 

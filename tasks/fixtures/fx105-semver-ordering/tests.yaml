@@ -1,0 +1,14 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_ordering.py::test_numeric_not_text_ordering
+  - tests/test_ordering.py::test_release_after_prerelease
+  - tests/test_ordering.py::test_upgrade_to_two_digit_minor
+  - tests/test_ordering.py::test_constraint_with_two_digit_minor
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_versions.py::test_parse
+  - tests/test_versions.py::test_invalid
+  - tests/test_versions.py::test_simple_ordering
+  - tests/test_versions.py::test_v_prefix_is_equal
+  - tests/test_versions.py::test_satisfies
+  - tests/test_versions.py::test_bad_constraint
+  - tests/test_versions.py::test_needs_upgrade_simple

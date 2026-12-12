@@ -1,0 +1,11 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_partial_page.py::test_partial_last_page_counts
+  - tests/test_partial_page.py::test_partial_last_page_contents
+  - tests/test_partial_page.py::test_fewer_items_than_a_page
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_paginate.py::test_exact_pages
+  - tests/test_paginate.py::test_page_contents
+  - tests/test_paginate.py::test_page_out_of_range
+  - tests/test_paginate.py::test_empty
+  - tests/test_paginate.py::test_bad_per_page

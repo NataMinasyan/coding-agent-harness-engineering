@@ -1,0 +1,13 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_overnight.py::test_overnight_shift
+  - tests/test_overnight.py::test_week_with_night_shifts
+  - tests/test_overnight.py::test_night_overtime
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_timesheet.py::test_day_shift
+  - tests/test_timesheet.py::test_week
+  - tests/test_timesheet.py::test_overtime
+  - tests/test_timesheet.py::test_bad_input[no-minutes]
+  - tests/test_timesheet.py::test_bad_input[bad-day]
+  - tests/test_timesheet.py::test_bad_input[bad-hour]
+  - tests/test_timesheet.py::test_bad_input[no-span]

@@ -1,0 +1,9 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_tag_isolation.py::test_untagged_jobs_do_not_share_tags
+  - tests/test_tag_isolation.py::test_job_objects_are_independent
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_jobs.py::test_priority_order
+  - tests/test_jobs.py::test_fifo_for_equal_priority
+  - tests/test_jobs.py::test_explicit_tags
+  - tests/test_jobs.py::test_tag_and_untag

@@ -70,10 +70,25 @@ def test_planning_agent_adds_one_counted_call(tmp_path, mock_model_config):
     assert r["steps"] == 2 and r["model_calls"] == 2
 
 
-def test_unwritten_tools_fail_clearly(tmp_path, mock_model_config):
-    assert run(tmp_path, mock_model_config(), harness="tools") == 0
-    (r,) = rows(tmp_path)
-    assert r["failure_label"] == "crashed" and "FileNotFoundError" in r["run_error"]
+EDIT_CMD = """```mswea_bash_command
+edit textstats/tokenize.py <<'EOF'
+<<<<<<< SEARCH
+    return [token.strip(_STRIP).lower() for token in text.split(" ")]
+=======
+    stripped = (token.strip(_STRIP).lower() for token in text.split())
+    return [word for word in stripped if word]
+>>>>>>> REPLACE
+EOF
+```"""
+
+
+def test_edit_tool_only_exists_in_the_tools_harness(tmp_path, mock_model_config):
+    assert run(tmp_path / "a", mock_model_config(EDIT_CMD), harness="budget-15") == 0
+    (r,) = rows(tmp_path / "a")
+    assert r["resolved"] is False  # baseline: `edit` is not on PATH
+    assert run(tmp_path / "b", mock_model_config(EDIT_CMD), harness="tools") == 0
+    (r,) = rows(tmp_path / "b")
+    assert r["resolved"] is True and r["changed_files"] == ["textstats/tokenize.py"]
 
 
 def test_smoke_runs_overwrite(tmp_path, mock_model_config):

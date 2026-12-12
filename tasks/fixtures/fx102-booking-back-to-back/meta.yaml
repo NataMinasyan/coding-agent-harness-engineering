@@ -1,0 +1,7 @@
+source: hand-written for harness-lab (not from a public repo)
+license: MIT (ours)
+difficulty: easy
+files_touched:
+  - booking/calendar.py
+notes: >-
+  overlaps() uses <= so a stay ending on day X conflicts with one starting on day X. Fix: strict <.

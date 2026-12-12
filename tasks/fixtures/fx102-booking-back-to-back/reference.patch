@@ -1,0 +1,13 @@
+diff --git a/booking/calendar.py b/booking/calendar.py
+index b78dbbe..7fac347 100644
+--- a/booking/calendar.py
++++ b/booking/calendar.py
+@@ -5,7 +5,7 @@ from booking.models import Stay
+ 
+ def overlaps(a: Stay, b: Stay) -> bool:
+     """True if the two stays are in the same room and share at least one night."""
+-    return a.room == b.room and a.start <= b.end and b.start <= a.end
++    return a.room == b.room and a.start < b.end and b.start < a.end
+ 
+ 
+ def conflicts(stay: Stay, existing: list[Stay]) -> list[Stay]:

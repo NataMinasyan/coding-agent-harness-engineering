@@ -9,11 +9,13 @@ from __future__ import annotations
 import harness_lab  # noqa: F401
 from minisweagent.agents.default import DefaultAgent
 
+from harness_lab.agents.compaction import CompactionAgent
 from harness_lab.agents.planning import PlanningAgent
 
 AGENT_CLASSES = {
     "default": DefaultAgent,
     "planning": PlanningAgent,
+    "compaction": CompactionAgent,
 }
 
 

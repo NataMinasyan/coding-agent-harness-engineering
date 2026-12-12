@@ -7,6 +7,7 @@ The agent's workspace is never modified.
 
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import subprocess
@@ -67,7 +68,39 @@ def evaluate_fixture(task: Task, repo_dir: Path) -> EvalResult:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def evaluate_livecodebench(task: Task, repo_dir: Path) -> EvalResult:
+    """All tests (public + private) against a copy of the agent's solution.py, with our LCB grader
+    run by .task-env's Python. Resolved = every test passes."""
+    from harness_lab.tasks.livecodebench import GRADER, TEST_TIMEOUT_S
+
+    spec = json.loads(Path(task.meta["hidden_tests_file"]).read_text())
+    tmp = Path(tempfile.mkdtemp(prefix="hl-eval-"))
+    try:
+        shutil.copy2(repo_dir / "solution.py", tmp / "solution.py")
+        budget = (TEST_TIMEOUT_S + 2) * len(spec["tests"]) + 30
+        proc = subprocess.run(
+            [str(task_python()), str(GRADER), task.meta["hidden_tests_file"], "--solution", "solution.py",
+             "--json", "--timeout", str(TEST_TIMEOUT_S)],
+            cwd=tmp, capture_output=True, text=True, timeout=budget,
+            env={"PATH": "/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1", "HOME": str(tmp)},
+        )
+        try:
+            results = json.loads(proc.stdout)
+        except json.JSONDecodeError:
+            return EvalResult(resolved=False, error=(proc.stdout + proc.stderr)[-2000:])
+        tests = {f"test_{i}": r["ok"] for i, r in enumerate(results)}
+        return EvalResult(resolved=bool(tests) and all(tests.values()), fail_to_pass=tests)
+    except FileNotFoundError:
+        return EvalResult(resolved=False, error="solution.py missing")
+    except subprocess.TimeoutExpired:
+        return EvalResult(resolved=False, error="grader timed out")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def evaluate(task: Task, repo_dir: Path) -> EvalResult:
     if task.task_set == "fixtures":
         return evaluate_fixture(task, repo_dir)
+    if task.task_set == "livecodebench":
+        return evaluate_livecodebench(task, repo_dir)
     raise NotImplementedError(f"no evaluator for task set {task.task_set!r} yet")

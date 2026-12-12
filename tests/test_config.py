@@ -19,10 +19,25 @@ def test_variant_changes_only_its_setting():
     assert short.model == base.model and short.environment == base.environment
 
 
-@pytest.mark.parametrize("name", ["nemotron-ultra", "nemotron-lightning"])
-def test_unpinned_model_is_refused(name):
+def test_unpinned_model_is_refused(tmp_path):
+    cfg = tmp_path / "m.yaml"
+    cfg.write_text("name: m\nmodel_name: openai/REPLACE_WITH_EXACT_MODEL_ID\n")
     with pytest.raises(ValueError, match="placeholder"):
-        load_model(REPO_ROOT / "configs" / "models" / f"{name}.yaml")
+        load_model(cfg)
+
+
+@pytest.mark.parametrize("name", ["nemotron-ultra", "nemotron-lightning"])
+def test_experiment_models_are_pinned(name):
+    import yaml
+    d = yaml.safe_load((REPO_ROOT / "configs" / "models" / f"{name}.yaml").read_text())
+    assert "REPLACE_WITH" not in d["model_name"] and d["pinned_on"]
+
+
+@pytest.mark.parametrize("path", sorted(HARNESS.glob("*.yaml")), ids=lambda p: p.stem)
+def test_every_harness_variant_loads(path):
+    from harness_lab.agents import AGENT_CLASSES
+    h = load_harness(path)
+    assert h.name == path.stem and h.agent_class in AGENT_CLASSES
 
 
 def test_missing_key_is_refused(tmp_path, monkeypatch):

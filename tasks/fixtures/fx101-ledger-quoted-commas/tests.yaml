@@ -1,0 +1,12 @@
+# pytest node ids, relative to the repo root.
+fail_to_pass:   # hidden tests: fail before the fix, pass after
+  - tests/test_quoting.py::test_quoted_comma_in_description
+  - tests/test_quoting.py::test_doubled_quotes_inside_quoted_field
+  - tests/test_quoting.py::test_totals_with_quoted_rows
+pass_to_pass:   # existing tests in repo/: pass before and after
+  - tests/test_ledger.py::test_parse_simple
+  - tests/test_ledger.py::test_totals
+  - tests/test_ledger.py::test_report
+  - tests/test_ledger.py::test_bad_amount_is_reported
+  - tests/test_ledger.py::test_too_many_fields_is_reported
+  - tests/test_ledger.py::test_empty_input

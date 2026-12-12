@@ -1,0 +1,18 @@
+diff --git a/blog/slug.py b/blog/slug.py
+index 4cd65fb..3595b24 100644
+--- a/blog/slug.py
++++ b/blog/slug.py
+@@ -1,10 +1,12 @@
+ import re
++import unicodedata
+ 
+ MAX_LENGTH = 60
+ 
+ 
+ def slugify(title: str, max_length: int = MAX_LENGTH) -> str:
+     """Lower-case, ASCII letters and digits, words joined by single dashes."""
+-    text = title.lower()
++    text = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode("ascii")
++    text = text.lower()
+     text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+     return text[:max_length].rstrip("-")

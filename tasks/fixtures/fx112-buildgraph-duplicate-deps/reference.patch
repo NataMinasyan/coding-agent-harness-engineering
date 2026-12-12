@@ -1,0 +1,14 @@
+diff --git a/buildgraph/graph.py b/buildgraph/graph.py
+index 45b3481..253b6e1 100644
+--- a/buildgraph/graph.py
++++ b/buildgraph/graph.py
+@@ -7,7 +7,8 @@ class Graph:
+     def add(self, target: str, deps=()) -> None:
+         self.deps.setdefault(target, [])
+         for dep in deps:
+-            self.deps[target].append(dep)
++            if dep not in self.deps[target]:  # the same dependency twice is one edge
++                self.deps[target].append(dep)
+             self.deps.setdefault(dep, [])
+ 
+     def dependents(self, node: str) -> list[str]:

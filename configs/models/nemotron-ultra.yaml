@@ -1,8 +1,8 @@
 # Main experiment model (see ADR 0001 and the Day 2 decisions).
-# TODO Day 1: copy the exact model ID from the build.nvidia.com model page, then write the date below.
+# ID checked in the live catalog (GET https://integrate.api.nvidia.com/v1/models) on the date below.
 name: nemotron-ultra
-model_name: openai/REPLACE_WITH_EXACT_MODEL_ID   # "openai/" = any OpenAI-compatible endpoint
-pinned_on: null                                  # e.g. 2026-12-07
+model_name: openai/nvidia/nemotron-3-ultra-550b-a55b   # "openai/" = any OpenAI-compatible endpoint
+pinned_on: 2026-12-09                                  # e.g. 2026-12-07
 api_base_env: NVIDIA_BASE_URL
 api_key_env: NVIDIA_API_KEY
 requests_per_minute: 30        # unpublished limit, ~40 reported; stay under it

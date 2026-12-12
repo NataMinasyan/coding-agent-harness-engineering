@@ -1,0 +1,15 @@
+diff --git a/mdtable/render.py b/mdtable/render.py
+index abaaf58..eb053e0 100644
+--- a/mdtable/render.py
++++ b/mdtable/render.py
+@@ -2,7 +2,9 @@ from mdtable.align import pad, rule
+ 
+ 
+ def _cell(value) -> str:
+-    return "" if value is None else str(value).replace("\n", " ")
++    if value is None:
++        return ""
++    return str(value).replace("\n", " ").replace("|", "\\|")
+ 
+ 
+ def render(headers, rows, align=None) -> str:
