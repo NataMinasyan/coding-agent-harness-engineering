@@ -1,0 +1,10 @@
+fail_to_pass:   # hidden tests (hidden_tests/): must fail before the fix, pass after
+  - tests/test_long_words.py::test_long_word_keeps_its_last_character
+  - tests/test_long_words.py::test_long_word_between_other_words
+  - tests/test_long_words.py::test_chunk_word_remainder_of_one
+pass_to_pass:   # existing tests in repo/: must pass before and after
+  - tests/test_wrap.py::test_wraps_on_word_boundaries
+  - tests/test_wrap.py::test_empty_text_gives_no_lines
+  - tests/test_wrap.py::test_short_text_is_one_line
+  - tests/test_wrap.py::test_long_word_is_split_into_pieces
+  - tests/test_wrap.py::test_long_word_with_short_remainder

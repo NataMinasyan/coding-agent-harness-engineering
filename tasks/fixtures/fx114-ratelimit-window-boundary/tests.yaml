@@ -1,0 +1,8 @@
+fail_to_pass:   # hidden tests (hidden_tests/): must fail before the fix, pass after
+  - tests/test_window_boundary.py::test_call_allowed_exactly_one_period_later
+  - tests/test_window_boundary.py::test_window_slides_at_the_boundary
+pass_to_pass:   # existing tests in repo/: must pass before and after
+  - tests/test_limiter.py::test_allows_up_to_the_limit
+  - tests/test_limiter.py::test_blocks_over_the_limit
+  - tests/test_limiter.py::test_keys_are_independent
+  - tests/test_limiter.py::test_allows_again_after_the_period

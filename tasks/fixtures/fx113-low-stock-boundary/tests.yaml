@@ -1,0 +1,7 @@
+fail_to_pass:
+  - tests/test_reorder.py::test_item_at_reorder_level_is_low
+  - tests/test_reorder.py::test_report_lists_item_at_level
+pass_to_pass:
+  - tests/test_store.py::test_add_accumulates
+  - tests/test_store.py::test_low_stock_below_level
+  - tests/test_store.py::test_report_all_ok

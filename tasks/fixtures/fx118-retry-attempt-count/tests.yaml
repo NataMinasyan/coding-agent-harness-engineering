@@ -1,0 +1,8 @@
+fail_to_pass:   # hidden tests (hidden_tests/): must fail before the fix, pass after
+  - tests/test_attempt_count.py::test_succeeds_on_the_last_allowed_attempt
+  - tests/test_attempt_count.py::test_gives_up_after_exactly_max_attempts
+pass_to_pass:   # existing tests in repo/: must pass before and after
+  - tests/test_retry.py::test_returns_value_on_first_try
+  - tests/test_retry.py::test_retries_after_a_failure
+  - tests/test_retry.py::test_single_attempt_policy_does_not_retry
+  - tests/test_retry.py::test_delay_grows_by_the_factor

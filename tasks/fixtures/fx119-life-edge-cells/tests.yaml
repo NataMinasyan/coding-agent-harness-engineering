@@ -1,0 +1,9 @@
+fail_to_pass:   # hidden tests (hidden_tests/): must fail before the fix, pass after
+  - tests/test_edges.py::test_corner_cell_sees_its_three_neighbours
+  - tests/test_edges.py::test_blinker_touching_the_edge_flips
+  - tests/test_edges.py::test_block_in_a_corner_is_stable
+pass_to_pass:   # existing tests in repo/: must pass before and after
+  - tests/test_life.py::test_empty_grid_stays_empty
+  - tests/test_life.py::test_lone_cell_dies
+  - tests/test_life.py::test_block_is_stable_in_the_middle
+  - tests/test_life.py::test_blinker_in_the_middle_flips

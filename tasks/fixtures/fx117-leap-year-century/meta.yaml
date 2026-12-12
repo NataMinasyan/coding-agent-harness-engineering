@@ -1,0 +1,6 @@
+source: hand-written for harness-lab (not from a public repo)
+license: MIT (ours)
+difficulty: medium
+files_touched:
+  - caltools/calendar_utils.py
+notes: is_leap() forgets the divisible-by-400 rule; the symptom shows up in add_months() (dates.py).

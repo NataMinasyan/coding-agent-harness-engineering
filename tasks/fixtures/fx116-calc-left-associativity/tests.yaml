@@ -1,0 +1,12 @@
+fail_to_pass:   # hidden tests (hidden_tests/): must fail before the fix, pass after
+  - tests/test_associativity.py::test_subtraction_is_left_associative
+  - tests/test_associativity.py::test_mixed_add_and_subtract
+  - tests/test_associativity.py::test_long_chain
+pass_to_pass:   # existing tests in repo/: must pass before and after
+  - tests/test_calc.py::test_addition
+  - tests/test_calc.py::test_precedence
+  - tests/test_calc.py::test_parentheses
+  - tests/test_calc.py::test_division_chain
+  - tests/test_calc.py::test_simple_subtraction
+  - tests/test_calc.py::test_unary_minus
+  - tests/test_calc.py::test_bad_character
