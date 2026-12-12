@@ -1,0 +1,13 @@
+diff --git a/retrykit/policy.py b/retrykit/policy.py
+index c6a9be9..c61c76e 100644
+--- a/retrykit/policy.py
++++ b/retrykit/policy.py
+@@ -6,7 +6,7 @@ class RetryPolicy:
+ 
+     def should_retry(self, attempts_made):
+         """True if another attempt is allowed after `attempts_made` failed attempts."""
+-        return attempts_made < self.max_attempts - 1
++        return attempts_made < self.max_attempts
+ 
+     def delay(self, attempts_made):
+         """Seconds to wait after the `attempts_made`-th failed attempt."""

@@ -1,0 +1,6 @@
+source: hand-written for harness-lab (not from a public repo)
+license: MIT (ours)
+difficulty: medium
+files_touched:
+  - gameoflife/grid.py
+notes: in_bounds() excludes the border rows/columns; the symptom shows up in life.step().

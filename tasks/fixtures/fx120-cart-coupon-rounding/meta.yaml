@@ -1,0 +1,7 @@
+source: hand-written for harness-lab (not from a public repo)
+license: MIT (ours)
+difficulty: hard
+files_touched:
+  - cart/cart.py
+  - cart/pricing.py
+notes: Two-file fix, the discount must be taken once on the subtotal (cart.py) AND rounded half-up (pricing.py). Either fix alone still fails the hidden test; round() would not help (banker's rounding).

@@ -1,0 +1,8 @@
+fail_to_pass:   # hidden tests (hidden_tests/): must fail before the fix, pass after
+  - tests/test_coupon_rounding.py::test_coupon_is_applied_to_the_whole_subtotal
+  - tests/test_coupon_rounding.py::test_percent_rounds_half_up
+pass_to_pass:   # existing tests in repo/: must pass before and after
+  - tests/test_cart.py::test_subtotal_adds_lines
+  - tests/test_cart.py::test_total_without_coupon
+  - tests/test_cart.py::test_ten_percent_coupon_on_a_round_amount
+  - tests/test_cart.py::test_fifty_percent_coupon

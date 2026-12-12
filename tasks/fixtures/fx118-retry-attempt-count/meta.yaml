@@ -1,0 +1,6 @@
+source: hand-written for harness-lab (not from a public repo)
+license: MIT (ours)
+difficulty: medium
+files_touched:
+  - retrykit/policy.py
+notes: should_retry() is off by one, so max_attempts=3 only makes 2 calls; the symptom shows up in retry.py.

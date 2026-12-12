@@ -1,0 +1,6 @@
+source: hand-written for harness-lab (not from a public repo)
+license: MIT (ours)
+difficulty: medium
+files_touched:
+  - ratelimit/window.py
+notes: One-character fix in window.py (> becomes >=); the symptom shows up in limiter.py.

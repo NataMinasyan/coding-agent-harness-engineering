@@ -1,0 +1,22 @@
+diff --git a/cart/cart.py b/cart/cart.py
+index 1f52c73..6f29dfa 100644
+--- a/cart/cart.py
++++ b/cart/cart.py
+@@ -16,7 +16,7 @@ class Cart:
+         return sum(unit * qty for _, unit, qty in self.items)
+ 
+     def discount(self):
+-        return sum(apply_percent(unit * qty, self.coupon_percent) for _, unit, qty in self.items)
++        return apply_percent(self.subtotal(), self.coupon_percent)
+ 
+     def total(self):
+         return self.subtotal() - self.discount()
+diff --git a/cart/pricing.py b/cart/pricing.py
+index 5259fc5..2bd1608 100644
+--- a/cart/pricing.py
++++ b/cart/pricing.py
+@@ -1,3 +1,3 @@
+ def apply_percent(amount_cents, percent):
+     """Return `percent` % of `amount_cents` as whole cents."""
+-    return int(amount_cents * percent / 100)
++    return (amount_cents * percent + 50) // 100
