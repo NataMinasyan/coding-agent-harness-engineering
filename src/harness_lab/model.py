@@ -7,7 +7,8 @@ It is mini-swe-agent's text-based litellm model plus:
 - a per-call log (cache hit, latency, tokens) that the runner sums into results.jsonl.
 
 Retries with exponential backoff come from mini-swe-agent's query() (tenacity; 10 attempts,
-4-60 s waits; MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT changes the count).
+4-60 s waits; MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT changes the count). Each request has a
+timeout (request_timeout_s), so a stalled request becomes a retry instead of a hang.
 API base URL and key are passed per call and never stored in self.config, so they never reach a
 saved trajectory.
 """
@@ -40,6 +41,11 @@ class CachedModelConfig(LitellmTextbasedModelConfig):
     run_id: int = 1
     cache_dir: Path = DEFAULT_CACHE_DIR
     requests_per_minute: float = 0.0
+    # Seconds one API request may take before it is abandoned and retried by query()'s retry loop.
+    # Without it a stalled request can hang until the task's wall-time limit (seen in the pilot:
+    # one Lightning call took 960 s for 76 tokens). Legitimate long answers took up to ~190 s
+    # (11k+ reasoning tokens), so keep this well above that. Not part of the cache key.
+    request_timeout_s: float = 300.0
 
 
 class _Throttle:
@@ -92,7 +98,12 @@ class CachedModel(LitellmTextbasedModel):
         _Throttle.wait(self.config.model_name, self.config.requests_per_minute)
         t0 = time.perf_counter()
         response = litellm.completion(
-            model=self.config.model_name, messages=messages, **params, **self._secrets
+            model=self.config.model_name,
+            messages=messages,
+            timeout=self.config.request_timeout_s,
+            max_retries=0,  # the OpenAI client would silently retry a timeout ~3x; query() retries visibly
+            **params,
+            **self._secrets,
         )
         latency = time.perf_counter() - t0
 
