@@ -52,9 +52,18 @@ for m in nemotron-ultra nemotron-lightning; do
 done
 ```
 
-Write down, per model: tasks resolved, API calls per task, seconds per task. Then decide as a team:
+Write down, per model: tasks resolved, API calls per task, seconds per task.
 
-- **Main model for the ablations (`MAIN` below):** Ultra, unless it is very slow or solves almost nothing compared with Lightning.
+**Done (2026-12-13, PR #3):**
+
+| Model | Fixtures | LiveCodeBench | Calls per task | Time per task |
+|---|---|---|---|---|
+| Ultra | 5/5 | 5/5 | 17 / 12 | about 1.5–2.5 min |
+| Lightning | 4/5 | 4/5 | 15 / 6 | about 2 min on LCB (fixture times inflated by API stalls, now fixed) |
+
+**Decisions:**
+
+- **Main model for the ablations: `nemotron-ultra`** (team decision). Watch for a ceiling effect, see step 6.
 - **Number of runs:** 1 run per configuration. The temperature is 0, so repeat runs are nearly identical, and 80 tasks give meaningful bootstrap confidence intervals. If time is left at the end, add baseline runs 2 and 3 (`RUN=2`, `RUN=3`) to measure run-to-run noise.
 
 ## 5. Freeze the code (one person, once)
@@ -65,11 +74,18 @@ Everyone must run the same code, or the results can't be compared.
 git tag exp-v1 && git push origin exp-v1
 ```
 
-Everyone then runs `git pull && git checkout exp-v1` before step 6. **No changes to code or configs until all runs are done.** Each run's `meta.json` records the commit and whether there were uncommitted changes.
+Everyone then runs, before step 6:
+
+```bash
+git fetch --tags && git checkout exp-v1
+make test          # 60 passed, 0 skipped
+```
+
+`git checkout exp-v1` leaves you on the tag, not on a branch. That's fine for running; step 7 switches back to `main` before committing. **No changes to code or configs until all runs are done.** Each run's `meta.json` records the commit and whether there were uncommitted changes.
 
 ## 6. Run (everyone at the same time, each on their own key)
 
-Split by configuration, not by task. Each person runs their list one configuration at a time, so only one run uses a key at any moment (the rate limiter works per process). Replace `MAIN` with the model chosen in step 4.
+Split by configuration, not by task. Each person runs their list one configuration at a time, so only one run uses a key at any moment (the rate limiter works per process).
 
 | Who | Configurations |
 |---|---|
@@ -86,17 +102,22 @@ caffeinate -i bash -c 'for m in nemotron-ultra nemotron-lightning; do for t in f
 **Meline**
 ```bash
 caffeinate -i bash -c 'for h in tools compact-summary compact-mask; do for t in fixtures livecodebench; do
-  make run MODEL=MAIN HARNESS=$h TASKS=$t RUN=1 WORKERS=3 || exit 1; done; done'
+  make run MODEL=nemotron-ultra HARNESS=$h TASKS=$t RUN=1 WORKERS=3 || exit 1; done; done'
 ```
 
 **Sona**
 ```bash
 caffeinate -i bash -c 'for h in planning budget-15 budget-60; do for t in fixtures livecodebench; do
-  make run MODEL=MAIN HARNESS=$h TASKS=$t RUN=1 WORKERS=3 || exit 1; done; done'
+  make run MODEL=nemotron-ultra HARNESS=$h TASKS=$t RUN=1 WORKERS=3 || exit 1; done; done'
 ```
 
 - `caffeinate -i` keeps the Mac awake. Keep it plugged in and the terminal open.
-- Expect about 4,000–5,000 API calls per person: at least 2.5 hours at 30 requests per minute, more likely 4–6 hours. Overnight is fine.
+- From the pilot: one configuration over all 80 tasks is about 1,100 API calls and roughly an hour, so 2–3 hours per person.
+
+### Check after your first configuration
+
+- **Ceiling (Natalie, after the Ultra baseline):** run `make reproduce`. If Ultra resolves around 95% or more, the harness changes have almost no room to show an effect. Tell the team at once: the ablations can still be rerun on Lightning.
+- **Step budget 60 (Sona):** the baseline also has a 20-minute time limit per task. If many `budget-60` tasks end with `TimeExceeded` instead of `LimitsExceeded`, the clock cut them off, not the step count. Note it for the report.
 
 ### If a run stops
 
@@ -111,7 +132,7 @@ Then restart your loop **without** the configurations already finished: `make ru
 ## 7. Hand in results (everyone, when finished)
 
 ```bash
-git pull
+git checkout main && git pull       # results/ folders stay in place when you switch
 git add results/
 git commit -m "Results: <your configs>"
 git push
