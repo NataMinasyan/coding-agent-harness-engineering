@@ -1,0 +1,17 @@
+task_set,model,harness,tasks,runs,resolve_rate,ci95_low,ci95_high,mean_steps,mean_tokens,mean_wall_s,api_calls,failure_labels
+fixtures,nemotron-lightning,baseline,20,1,0.85,0.7,1.0,16.0,47194,154.8,320,resolved=17; format_errors=2; wrong_edit=1
+fixtures,nemotron-lightning,budget-15,20,1,0.7,0.5,0.9,13.0,29068,458.6,256,resolved=14; budget_exhausted=3; crashed=3
+fixtures,nemotron-lightning,budget-60,20,1,0.85,0.7,1.0,13.7,32180,271.9,141,resolved=17; crashed=3
+fixtures,nemotron-lightning,compact-mask,20,1,0.85,0.7,1.0,14.3,39063,178.0,86,resolved=17; crashed=2; wrong_edit=1
+fixtures,nemotron-lightning,compact-summary,20,1,0.95,0.85,1.0,16.0,45359,187.3,308,resolved=19; wrong_edit=1
+fixtures,nemotron-lightning,planning,20,1,0.95,0.85,1.0,14.3,36933,94.1,287,resolved=19; wrong_edit=1
+fixtures,nemotron-lightning,tools,20,1,0.9,0.75,1.0,17.6,59458,245.6,353,resolved=18; format_errors=1; wrong_edit=1
+fixtures,nemotron-ultra,baseline,20,1,0.95,0.85,1.0,13.8,35317,106.0,277,resolved=19; wrong_edit=1
+livecodebench,nemotron-lightning,baseline,60,1,0.817,0.717,0.917,7.6,31109,485.5,452,resolved=49; budget_exhausted=4; format_errors=3; crashed=2; loop=1; wrong_edit=1
+livecodebench,nemotron-lightning,budget-15,60,1,0.85,0.75,0.933,7.9,33690,499.3,469,resolved=51; crashed=3; loop=2; format_errors=2; budget_exhausted=1; wrong_edit=1
+livecodebench,nemotron-lightning,budget-60,60,1,0.833,0.733,0.917,9.2,43635,250.6,287,resolved=50; crashed=5; format_errors=2; loop=1; budget_exhausted=1; wrong_edit=1
+livecodebench,nemotron-lightning,compact-mask,60,1,0.933,0.867,0.983,10.0,53830,179.3,266,resolved=56; format_errors=2; crashed=2
+livecodebench,nemotron-lightning,compact-summary,60,1,0.9,0.817,0.967,9.1,43908,441.6,542,resolved=54; crashed=3; format_errors=2; loop=1
+livecodebench,nemotron-lightning,planning,60,1,0.867,0.767,0.95,10.6,42563,380.0,632,resolved=52; crashed=3; budget_exhausted=2; no_edit=1; format_errors=1; wrong_edit=1
+livecodebench,nemotron-lightning,tools,60,1,0.783,0.683,0.883,11.2,49208,419.4,672,resolved=47; format_errors=4; wrong_edit=3; loop=3; budget_exhausted=2; crashed=1
+livecodebench,nemotron-ultra,baseline,60,1,0.9,0.817,0.967,10.0,34944,288.5,599,resolved=54; wrong_edit=2; budget_exhausted=2; format_errors=1; crashed=1
