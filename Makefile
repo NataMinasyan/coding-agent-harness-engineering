@@ -27,8 +27,10 @@ run:              ## a real experiment run (append-only results folder)
 	uv run hl-run --model configs/models/$(MODEL).yaml --harness configs/harness/$(HARNESS).yaml \
 	  --tasks $(TASKS) --run $(RUN) --workers $(WORKERS)
 
-reproduce:        ## rebuild every table from committed results, no API calls
+reproduce:        ## rebuild every table and chart from committed results, no API calls
 	uv run python analysis/summarize.py
+	uv run python analysis/compare.py
+	uv run python analysis/plots.py
 
 clean-smoke:
 	rm -rf results/_smoke

@@ -1,0 +1,43 @@
+model,harness,task_set,tasks,n,excluded,diff,ci95_low,ci95_high,wins,losses
+nemotron-lightning,budget-15,fixtures,all,20,0,-0.150,-0.400,0.100,2,5
+nemotron-lightning,budget-15,fixtures,clean,17,3,0.000,-0.235,0.235,2,2
+nemotron-lightning,budget-15,livecodebench,all,60,0,0.033,-0.050,0.117,4,2
+nemotron-lightning,budget-15,livecodebench,clean,52,8,0.000,-0.058,0.058,1,1
+nemotron-lightning,budget-15,all,all,80,0,-0.013,-0.100,0.075,6,7
+nemotron-lightning,budget-15,all,clean,69,11,0.000,-0.072,0.072,3,3
+nemotron-lightning,budget-60,fixtures,all,20,0,0.000,-0.200,0.200,2,2
+nemotron-lightning,budget-60,fixtures,clean,17,3,0.118,0.000,0.294,2,0
+nemotron-lightning,budget-60,livecodebench,all,60,0,0.017,-0.067,0.100,4,3
+nemotron-lightning,budget-60,livecodebench,clean,50,10,0.020,0.000,0.060,1,0
+nemotron-lightning,budget-60,all,all,80,0,0.013,-0.062,0.100,6,5
+nemotron-lightning,budget-60,all,clean,67,13,0.045,0.000,0.104,3,0
+nemotron-lightning,compact-mask,fixtures,all,20,0,0.000,-0.200,0.200,2,2
+nemotron-lightning,compact-mask,fixtures,clean,18,2,0.111,0.000,0.278,2,0
+nemotron-lightning,compact-mask,livecodebench,all,60,0,0.117,0.000,0.233,10,3
+nemotron-lightning,compact-mask,livecodebench,clean,52,8,0.038,-0.058,0.135,4,2
+nemotron-lightning,compact-mask,all,all,80,0,0.087,-0.013,0.188,12,5
+nemotron-lightning,compact-mask,all,clean,70,10,0.057,-0.014,0.143,6,2
+nemotron-lightning,compact-summary,fixtures,all,20,0,0.100,0.000,0.250,2,0
+nemotron-lightning,compact-summary,fixtures,clean,20,0,0.100,0.000,0.250,2,0
+nemotron-lightning,compact-summary,livecodebench,all,60,0,0.083,-0.033,0.200,9,4
+nemotron-lightning,compact-summary,livecodebench,clean,50,10,0.020,-0.060,0.100,3,2
+nemotron-lightning,compact-summary,all,all,80,0,0.087,0.000,0.188,11,4
+nemotron-lightning,compact-summary,all,clean,70,10,0.043,-0.029,0.114,5,2
+nemotron-lightning,planning,fixtures,all,20,0,0.100,0.000,0.250,2,0
+nemotron-lightning,planning,fixtures,clean,20,0,0.100,0.000,0.250,2,0
+nemotron-lightning,planning,livecodebench,all,60,0,0.050,-0.050,0.167,7,4
+nemotron-lightning,planning,livecodebench,clean,51,9,0.020,-0.059,0.098,3,2
+nemotron-lightning,planning,all,all,80,0,0.062,-0.025,0.150,9,4
+nemotron-lightning,planning,all,clean,71,9,0.042,-0.028,0.113,5,2
+nemotron-lightning,tools,fixtures,all,20,0,0.050,-0.100,0.200,2,1
+nemotron-lightning,tools,fixtures,clean,20,0,0.050,-0.100,0.200,2,1
+nemotron-lightning,tools,livecodebench,all,60,0,-0.033,-0.150,0.083,6,8
+nemotron-lightning,tools,livecodebench,clean,52,8,-0.096,-0.212,0.019,2,7
+nemotron-lightning,tools,all,all,80,0,-0.013,-0.113,0.087,8,9
+nemotron-lightning,tools,all,clean,72,8,-0.056,-0.153,0.028,4,8
+nemotron-ultra vs nemotron-lightning,baseline,fixtures,all,20,0,0.100,0.000,0.250,2,0
+nemotron-ultra vs nemotron-lightning,baseline,fixtures,clean,20,0,0.100,0.000,0.250,2,0
+nemotron-ultra vs nemotron-lightning,baseline,livecodebench,all,60,0,0.083,-0.017,0.183,8,3
+nemotron-ultra vs nemotron-lightning,baseline,livecodebench,clean,52,8,0.019,-0.058,0.096,3,2
+nemotron-ultra vs nemotron-lightning,baseline,all,all,80,0,0.087,0.000,0.175,10,3
+nemotron-ultra vs nemotron-lightning,baseline,all,clean,72,8,0.042,-0.028,0.111,5,2
