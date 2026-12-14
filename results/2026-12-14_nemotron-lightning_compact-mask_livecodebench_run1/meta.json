@@ -1,0 +1,120 @@
+{
+  "started_at": "2026-12-13T21:59:15.260668+00:00",
+  "argv": [
+    "/Users/mabedjian/lol/coding-agent-harness-engineering/.venv/bin/hl-run",
+    "--model",
+    "configs/models/nemotron-lightning.yaml",
+    "--harness",
+    "configs/harness/compact-mask.yaml",
+    "--tasks",
+    "livecodebench",
+    "--run",
+    "1",
+    "--workers",
+    "3"
+  ],
+  "git": {
+    "commit": "e2d5fc2d626dbfd23be243458d5cf9e057ca28f2",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.13.18",
+    "mini-swe-agent": "2.4.6",
+    "litellm": "1.112.2"
+  },
+  "model": {
+    "name": "nemotron-lightning",
+    "model_name": "openai/nvidia/nemotron-3.5-lightning-30b-a3b",
+    "model_kwargs": {
+      "temperature": 0.0
+    },
+    "requests_per_minute": 30.0,
+    "pinned_on": "2026-12-09"
+  },
+  "harness": {
+    "name": "compact-mask",
+    "agent_class": "compaction",
+    "tools": [],
+    "agent": {
+      "step_limit": 30,
+      "cost_limit": 0,
+      "wall_time_limit_seconds": 1200,
+      "system_template": "You are a helpful assistant that can interact with a computer.\n\nYour response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).\nInclude a THOUGHT section before your command where you explain your reasoning process.\nFormat your response as shown in <format_example>.\n\n<format_example>\nYour reasoning and analysis here. Explain why you want to perform the action.\n\n```mswea_bash_command\nyour_command_here\n```\n</format_example>\n\nFailure to follow these rules will cause your response to be rejected.\n",
+      "instance_template": "Please solve this issue: {{task}}\n\nThe repository is in your current working directory. You can execute bash commands and edit files to implement the necessary changes.\n{% if tools_help %}\n{{tools_help}}\n{% endif %}\n## Recommended Workflow\n\nThis workflow should be done step-by-step so that you can iterate on your changes and any possible problems.\n\n1. Analyze the codebase by finding and reading relevant files\n2. Create a script to reproduce the issue\n3. Edit the source code to resolve the issue\n4. Verify your fix works by running your script again\n5. Test edge cases to ensure your fix is robust\n6. Submit your changes and finish your work by issuing the following command: `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`.\n   Do not combine it with any other command. <important>After this command, you cannot continue working on this task.</important>\n\n## Important Rules\n\n1. Every response must contain exactly one action\n2. The action must be enclosed in triple backticks\n3. Directory or environment variable changes are not persistent. Every action is executed in a new subshell that starts in the repository root.\n4. Use `python` to run Python; `pytest` is installed.\n\n<system_information>\n{{system}} {{release}} {{machine}}\n</system_information>\n\n## Useful command examples\n\n### Create a new file:\n\n```mswea_bash_command\ncat <<'EOF' > newfile.py\nhello = \"world\"\nprint(hello)\nEOF\n```\n\n### Edit files with sed:\n{% if system == \"Darwin\" %}\n<important>\nYou are on MacOS. Use `sed -i ''` instead of `sed -i`.\n</important>\n{% endif %}\n```mswea_bash_command\nsed -i '' 's/old_string/new_string/g' filename.py\n```\n\n### View file content:\n\n```mswea_bash_command\nnl -ba filename.py | sed -n '10,20p'\n```\n",
+      "compaction_strategy": "mask",
+      "trigger_chars": 24000,
+      "keep_last": 6
+    },
+    "environment": {
+      "timeout": 60
+    },
+    "model": {
+      "observation_template": "{% if output.exception_info -%}\n<exception>{{output.exception_info}}</exception>\n{% endif -%}\n<returncode>{{output.returncode}}</returncode>\n{% if output.output | length < 10000 -%}\n<output>\n{{ output.output -}}\n</output>\n{%- else -%}\n<warning>\nThe output of your last command was too long.\nPlease try a different command that produces less output.\n</warning>\n<output_head>\n{{ output.output[:5000] }}\n</output_head>\n<output_tail>\n{{ output.output[-5000:] }}\n</output_tail>\n{%- endif -%}\n",
+      "format_error_template": "{% if finish_reason is defined and finish_reason == \"length\" -%}\nYour previous response was cut off by the output token limit. Respond more concisely with exactly one action.\n{%- else -%}\nFormat error: {{error}}\n\nPlease always provide EXACTLY ONE action in triple backticks, like this:\n\n```mswea_bash_command\n<action>\n```\n\nIf you have finished, submit with `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`.\n{%- endif %}\n"
+    }
+  },
+  "task_set": "livecodebench",
+  "task_ids": [
+    "lcb-abc387_a",
+    "lcb-abc387_b",
+    "lcb-abc388_a",
+    "lcb-abc388_b",
+    "lcb-abc388_d",
+    "lcb-3677",
+    "lcb-3720",
+    "lcb-abc389_a",
+    "lcb-abc389_d",
+    "lcb-3714",
+    "lcb-3731",
+    "lcb-abc390_a",
+    "lcb-abc390_b",
+    "lcb-abc390_d",
+    "lcb-3704",
+    "lcb-3751",
+    "lcb-abc391_a",
+    "lcb-abc391_b",
+    "lcb-3736",
+    "lcb-3743",
+    "lcb-3754",
+    "lcb-abc392_a",
+    "lcb-abc392_c",
+    "lcb-3760",
+    "lcb-arc192_a",
+    "lcb-abc393_b",
+    "lcb-3723",
+    "lcb-3709",
+    "lcb-3771",
+    "lcb-abc394_a",
+    "lcb-abc394_c",
+    "lcb-abc394_d",
+    "lcb-3768",
+    "lcb-abc395_a",
+    "lcb-abc395_c",
+    "lcb-3776",
+    "lcb-3785",
+    "lcb-3705",
+    "lcb-3786",
+    "lcb-abc396_b",
+    "lcb-abc396_c",
+    "lcb-3759",
+    "lcb-3791",
+    "lcb-abc397_a",
+    "lcb-abc397_b",
+    "lcb-3799",
+    "lcb-3788",
+    "lcb-3795",
+    "lcb-abc398_b",
+    "lcb-abc398_c",
+    "lcb-3809",
+    "lcb-3817",
+    "lcb-abc399_a",
+    "lcb-abc399_c",
+    "lcb-abc399_d",
+    "lcb-3811",
+    "lcb-3793",
+    "lcb-abc400_a",
+    "lcb-abc400_b",
+    "lcb-abc400_d"
+  ],
+  "run": 1
+}
