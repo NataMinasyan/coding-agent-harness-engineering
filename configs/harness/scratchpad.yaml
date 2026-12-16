@@ -1,0 +1,7 @@
+# Stretch goal: persistent scratchpad memory. Only change vs. baseline: the agent class.
+# The agent keeps notes in ~/NOTES.md (outside the repo); after every command the harness shows
+# the current notes below the output. See src/harness_lab/agents/scratchpad.py.
+# Not part of the exp-v1 experiments: added afterwards, results reported as future work.
+name: scratchpad
+extends: baseline.yaml
+agent_class: scratchpad

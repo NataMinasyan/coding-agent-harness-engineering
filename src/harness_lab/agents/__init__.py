@@ -11,11 +11,13 @@ from minisweagent.agents.default import DefaultAgent
 
 from harness_lab.agents.compaction import CompactionAgent
 from harness_lab.agents.planning import PlanningAgent
+from harness_lab.agents.scratchpad import ScratchpadAgent
 
 AGENT_CLASSES = {
     "default": DefaultAgent,
     "planning": PlanningAgent,
     "compaction": CompactionAgent,
+    "scratchpad": ScratchpadAgent,
 }
 
 
