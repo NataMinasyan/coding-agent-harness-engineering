@@ -202,3 +202,14 @@ coding-agent-harness-engineering/
 - The exact LiveCodeBench date window, which depends on the final model choice and the models' cutoff dates.
 - Which public repositories to take bug-fix commits from for the fixtures (small, permissive licence, good tests).
 - The final package name (`harness_lab` is a placeholder).
+
+## Update (2026-12-17): what changed after the experiments
+
+- **The cache was not shared.** Each of us ran on our own laptop with our own `cache/`, so there is no
+  single archive to share. `make reproduce` never needed it (it reads only `results/`), and every model
+  response is also stored in the trajectories. Re-running the agents calls the API again, and the
+  results differ somewhat because the API is not deterministic even at temperature 0.
+- **NeMo Gym was not used.** LiveCodeBench runs through our own adapter and grader
+  (`src/harness_lab/tasks/livecodebench.py`, `lcb_grader.py`), the fallback named above.
+- **The ablations ran on Lightning, not Ultra.** Ultra solved 91% on the baseline, too close to the
+  ceiling for harness changes to show an effect.

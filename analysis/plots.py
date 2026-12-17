@@ -23,10 +23,11 @@ INFRA = {"api_error": "#7a7a7a", "time_limit": "#bdbdbd"}  # context, not identi
 AGENT_FAILURES = ["format_errors", "budget_exhausted", "loop", "wrong_edit", "no_edit"]
 
 HARNESS_ORDER = ["baseline", "budget-15", "budget-60", "planning", "tools", "compact-summary",
-                 "compact-mask"]
-NOTES = {"compact-summary": "compact-summary*", "compact-mask": "compact-mask*"}
-FOOTNOTE = ("* compaction triggered on at most 2 of 80 tasks, so these runs are effectively "
-            "reruns of the baseline")
+                 "compact-mask", "scratchpad"]
+NOTES = {"compact-summary": "compact-summary*", "compact-mask": "compact-mask*",
+         "scratchpad": "scratchpad\u2020"}
+FOOTNOTE = ("* compaction triggered on at most 3 of 80 tasks, so these runs are effectively "
+            "reruns of the baseline.\n\u2020 stretch goal, run after the main experiments")
 TASK_SET_TITLE = {"fixtures": "Fixtures (20 tasks)", "livecodebench": "LiveCodeBench (60 tasks)"}
 
 plt.rcParams.update({
@@ -83,7 +84,7 @@ def fig_resolve_rates(configs: list[dict]) -> None:
     ]
     fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False,
                bbox_to_anchor=(0.5, 1.06))
-    fig.text(0.0, -0.04, "Model: Nemotron 3.5 Lightning unless marked Ultra. Dotted line: "
+    fig.text(0.0, -0.08, "Model: Nemotron 3.5 Lightning unless marked Ultra. Dotted line: "
              "Lightning baseline. " + FOOTNOTE, fontsize=8.5, color=TEXT_2)
     fig.savefig(OUT / "fig_resolve_rates.png")
     plt.close(fig)
@@ -106,7 +107,7 @@ def fig_paired_diff(pairs: list[dict]) -> None:
     ax.axvline(0, color=TEXT_2, lw=1)
     ax.set_yticks(range(len(order)), [lbl for _, _, lbl in order])
     ax.invert_yaxis()
-    ax.set_xlim(-18, 21)
+    ax.set_xlim(-26, 21)
     ax.set_xlabel("difference from the Lightning baseline, percentage points (95% CI)")
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.tick_params(axis="y", length=0)
@@ -117,8 +118,8 @@ def fig_paired_diff(pairs: list[dict]) -> None:
                           label="clean (tasks with API errors / time-limit stops left out)")]
     ax.legend(handles=handles, loc="upper center", ncol=2, frameon=False, fontsize=9,
               bbox_to_anchor=(0.45, -0.13))
-    fig.text(0.0, -0.1, "Right: tasks the harness solved that the baseline did not, and the "
-             "reverse (clean set). " + FOOTNOTE, fontsize=8.5, color=TEXT_2)
+    fig.text(0.0, -0.14, "Right: tasks the harness solved that the baseline did not, and the "
+             "reverse (clean set).\n" + FOOTNOTE, fontsize=8.5, color=TEXT_2)
     fig.savefig(OUT / "fig_paired_diff.png")
     plt.close(fig)
 
@@ -153,8 +154,9 @@ def fig_failures(runs) -> None:
     ax.set_title("Failures: about half are the API or the time limit, not the agent",
                  loc="left", fontsize=12, color=TEXT)
     handles = [plt.Rectangle((0, 0), 1, 1, color=col, label=names[c]) for c, col in zip(cats, colors)]
-    ax.legend(handles=handles, loc="lower right", frameon=False, fontsize=9)
-    fig.text(0.0, -0.03, FOOTNOTE, fontsize=8.5, color=TEXT_2)
+    ax.legend(handles=handles, loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=False,
+              fontsize=9)
+    fig.text(0.0, -0.06, FOOTNOTE, fontsize=8.5, color=TEXT_2)
     fig.savefig(OUT / "fig_failures.png")
     plt.close(fig)
 

@@ -1,5 +1,10 @@
 # Experiments runbook
 
+> **What actually happened (2026-12-17):** this runbook was written before the runs. Ultra solved 91%
+> on the baseline (step 6's ceiling check), so the team ran all ablations on **Lightning** instead of
+> Ultra. Wherever the commands below say `nemotron-ultra` for an ablation, the committed results use
+> `nemotron-lightning`. Results and findings: see the README.
+
 How to go from an empty `.env` to committed results. Follow the steps in order.
 Steps 1–3: everyone. Step 4: one person. Step 6: everyone at the same time, each on their own key.
 

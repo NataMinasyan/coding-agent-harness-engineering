@@ -14,15 +14,17 @@ not of the agent's reasoning. *Clean* numbers leave those tasks out.
 | fixtures | nemotron-lightning | compact-mask | 20 | 0.850 | 0.700 | 1.000 | 2 | 0 | 18 | 0.944 | 0.697 | 1 |
 | fixtures | nemotron-lightning | compact-summary | 20 | 0.950 | 0.850 | 1.000 | 0 | 0 | 20 | 0.950 | 0.040 | 1 |
 | fixtures | nemotron-lightning | planning | 20 | 0.950 | 0.850 | 1.000 | 0 | 0 | 20 | 0.950 | 0.000 |  |
+| fixtures | nemotron-lightning | scratchpad | 20 | 0.900 | 0.750 | 1.000 | 0 | 0 | 20 | 0.900 | 0.026 |  |
 | fixtures | nemotron-lightning | tools | 20 | 0.900 | 0.750 | 1.000 | 0 | 0 | 20 | 0.900 | 0.000 |  |
 | fixtures | nemotron-ultra | baseline | 20 | 0.950 | 0.850 | 1.000 | 0 | 0 | 20 | 0.950 | 0.000 |  |
-| livecodebench | nemotron-lightning | baseline | 60 | 0.817 | 0.717 | 0.917 | 2 | 5 | 53 | 0.925 | 0.000 |  |
+| livecodebench | nemotron-lightning | baseline | 60 | 0.817 | 0.717 | 0.900 | 2 | 5 | 53 | 0.925 | 0.000 |  |
 | livecodebench | nemotron-lightning | budget-15 | 60 | 0.850 | 0.750 | 0.933 | 3 | 1 | 56 | 0.911 | 0.000 |  |
 | livecodebench | nemotron-lightning | budget-60 | 60 | 0.833 | 0.733 | 0.917 | 5 | 1 | 54 | 0.926 | 0.474 |  |
 | livecodebench | nemotron-lightning | compact-mask | 60 | 0.933 | 0.867 | 0.983 | 2 | 0 | 58 | 0.966 | 0.557 | 2 |
 | livecodebench | nemotron-lightning | compact-summary | 60 | 0.900 | 0.817 | 0.967 | 3 | 1 | 56 | 0.964 | 0.000 | 1 |
 | livecodebench | nemotron-lightning | planning | 60 | 0.867 | 0.767 | 0.950 | 3 | 2 | 55 | 0.945 | 0.000 |  |
-| livecodebench | nemotron-lightning | tools | 60 | 0.783 | 0.667 | 0.883 | 1 | 3 | 56 | 0.839 | 0.000 |  |
+| livecodebench | nemotron-lightning | scratchpad | 60 | 0.700 | 0.583 | 0.817 | 1 | 5 | 54 | 0.778 | 0.000 |  |
+| livecodebench | nemotron-lightning | tools | 60 | 0.783 | 0.683 | 0.883 | 1 | 3 | 56 | 0.839 | 0.000 |  |
 | livecodebench | nemotron-ultra | baseline | 60 | 0.900 | 0.817 | 0.967 | 1 | 2 | 57 | 0.947 | 0.000 |  |
 
 ## Paired difference from the baseline, both task sets pooled (percentage points)
@@ -33,7 +35,7 @@ not of the agent's reasoning. *Clean* numbers leave those tasks out.
 |---|---|---|---|---|---|---|---|---|
 | nemotron-lightning | budget-15 | all | 80 | 0 | -1.2 | [-10.0, +7.5] | 6 | 7 |
 | nemotron-lightning | budget-15 | clean | 69 | 11 | +0.0 | [-7.2, +7.2] | 3 | 3 |
-| nemotron-lightning | budget-60 | all | 80 | 0 | +1.2 | [-6.2, +10.0] | 6 | 5 |
+| nemotron-lightning | budget-60 | all | 80 | 0 | +1.2 | [-6.2, +8.8] | 6 | 5 |
 | nemotron-lightning | budget-60 | clean | 67 | 13 | +4.5 | [+0.0, +10.4] | 3 | 0 |
 | nemotron-lightning | compact-mask | all | 80 | 0 | +8.8 | [-1.2, +18.8] | 12 | 5 |
 | nemotron-lightning | compact-mask | clean | 70 | 10 | +5.7 | [-1.4, +14.3] | 6 | 2 |
@@ -41,8 +43,10 @@ not of the agent's reasoning. *Clean* numbers leave those tasks out.
 | nemotron-lightning | compact-summary | clean | 70 | 10 | +4.3 | [-2.9, +11.4] | 5 | 2 |
 | nemotron-lightning | planning | all | 80 | 0 | +6.2 | [-2.5, +15.0] | 9 | 4 |
 | nemotron-lightning | planning | clean | 71 | 9 | +4.2 | [-2.8, +11.3] | 5 | 2 |
+| nemotron-lightning | scratchpad | all | 80 | 0 | -7.5 | [-20.0, +5.0] | 10 | 16 |
+| nemotron-lightning | scratchpad | clean | 71 | 9 | -9.9 | [-22.5, +2.8] | 7 | 14 |
 | nemotron-lightning | tools | all | 80 | 0 | -1.2 | [-11.2, +8.8] | 8 | 9 |
-| nemotron-lightning | tools | clean | 72 | 8 | -5.6 | [-15.3, +2.8] | 4 | 8 |
+| nemotron-lightning | tools | clean | 72 | 8 | -5.6 | [-15.3, +4.2] | 4 | 8 |
 | nemotron-ultra vs nemotron-lightning | baseline | all | 80 | 0 | +8.8 | [+0.0, +17.5] | 10 | 3 |
 | nemotron-ultra vs nemotron-lightning | baseline | clean | 72 | 8 | +4.2 | [-2.8, +11.1] | 5 | 2 |
 
@@ -56,6 +60,7 @@ not of the agent's reasoning. *Clean* numbers leave those tasks out.
 | fixtures | nemotron-lightning | compact-mask | 17 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | fixtures | nemotron-lightning | compact-summary | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | fixtures | nemotron-lightning | planning | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| fixtures | nemotron-lightning | scratchpad | 18 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | fixtures | nemotron-lightning | tools | 18 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | fixtures | nemotron-ultra | baseline | 19 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | livecodebench | nemotron-lightning | baseline | 49 | 2 | 5 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
@@ -64,6 +69,7 @@ not of the agent's reasoning. *Clean* numbers leave those tasks out.
 | livecodebench | nemotron-lightning | compact-mask | 56 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | livecodebench | nemotron-lightning | compact-summary | 54 | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | livecodebench | nemotron-lightning | planning | 52 | 3 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 1 | 0 |
+| livecodebench | nemotron-lightning | scratchpad | 42 | 1 | 5 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | livecodebench | nemotron-lightning | tools | 47 | 1 | 3 | 4 | 0 | 2 | 3 | 0 | 0 | 0 | 0 |
 | livecodebench | nemotron-ultra | baseline | 54 | 1 | 2 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 
@@ -79,6 +85,7 @@ Wall-clock is distorted where `cache_hit_share` > 0: cached calls take no time.
 | fixtures | nemotron-lightning | compact-mask | 14.350 | 39062.800 | 5962.650 | 284 | 177.974 |
 | fixtures | nemotron-lightning | compact-summary | 16.000 | 45359.200 | 6526.200 | 321 | 187.325 |
 | fixtures | nemotron-lightning | planning | 14.350 | 36933.000 | 4647.800 | 287 | 94.114 |
+| fixtures | nemotron-lightning | scratchpad | 17.550 | 64459.300 | 6622.650 | 351 | 140.371 |
 | fixtures | nemotron-lightning | tools | 17.650 | 59458.200 | 5869.900 | 353 | 245.589 |
 | fixtures | nemotron-ultra | baseline | 13.850 | 35316.750 | 2750.100 | 277 | 106.048 |
 | livecodebench | nemotron-lightning | baseline | 7.567 | 31108.717 | 13301.267 | 452 | 485.503 |
@@ -87,5 +94,6 @@ Wall-clock is distorted where `cache_hit_share` > 0: cached calls take no time.
 | livecodebench | nemotron-lightning | compact-mask | 10.033 | 53830.483 | 25966.833 | 600 | 179.304 |
 | livecodebench | nemotron-lightning | compact-summary | 9.067 | 43908.350 | 21886.767 | 542 | 441.594 |
 | livecodebench | nemotron-lightning | planning | 10.583 | 42563.017 | 12107.867 | 632 | 380.023 |
+| livecodebench | nemotron-lightning | scratchpad | 9.967 | 64565.517 | 23039.283 | 597 | 398.426 |
 | livecodebench | nemotron-lightning | tools | 11.217 | 49208.317 | 14490.833 | 672 | 419.356 |
 | livecodebench | nemotron-ultra | baseline | 10.000 | 34943.717 | 4470.567 | 599 | 288.466 |

@@ -19,3 +19,6 @@ results/_smoke/
 
 .DS_Store
 .ipynb_checkpoints/
+
+# Private course correspondence (kept locally, not published)
+docs/instructor_QA.txt

@@ -5,6 +5,7 @@ fixtures,nemotron-lightning,budget-60,17,3,0,0,0,0,0,0,0,0,0
 fixtures,nemotron-lightning,compact-mask,17,2,0,0,0,0,1,0,0,0,0
 fixtures,nemotron-lightning,compact-summary,19,0,0,0,0,0,1,0,0,0,0
 fixtures,nemotron-lightning,planning,19,0,0,0,0,0,1,0,0,0,0
+fixtures,nemotron-lightning,scratchpad,18,0,0,1,1,0,0,0,0,0,0
 fixtures,nemotron-lightning,tools,18,0,0,1,0,0,1,0,0,0,0
 fixtures,nemotron-ultra,baseline,19,0,0,0,0,0,1,0,0,0,0
 livecodebench,nemotron-lightning,baseline,49,2,5,3,0,0,1,0,0,0,0
@@ -13,5 +14,6 @@ livecodebench,nemotron-lightning,budget-60,50,5,1,2,0,1,1,0,0,0,0
 livecodebench,nemotron-lightning,compact-mask,56,2,0,2,0,0,0,0,0,0,0
 livecodebench,nemotron-lightning,compact-summary,54,3,1,2,0,0,0,0,0,0,0
 livecodebench,nemotron-lightning,planning,52,3,2,1,0,0,1,0,0,1,0
+livecodebench,nemotron-lightning,scratchpad,42,1,5,12,0,0,0,0,0,0,0
 livecodebench,nemotron-lightning,tools,47,1,3,4,0,2,3,0,0,0,0
 livecodebench,nemotron-ultra,baseline,54,1,2,1,0,0,2,0,0,0,0

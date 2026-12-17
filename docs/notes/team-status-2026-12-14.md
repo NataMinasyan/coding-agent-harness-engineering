@@ -26,8 +26,9 @@ The presentation is on 2026-12-16.
    9 points. The free API isn't deterministic even at temperature 0: only 20–35% of first
    answers matched between runs. With 1 run per configuration, differences under about 9 points
    are indistinguishable from chance.
-4. **About half of all failures are the API or the time limit, not the agent:** 18 rate-limit
-   errors and API timeouts, plus 13 time-limit stops. On hard LiveCodeBench problems, the
+4. **About half of all failures are the API or the time limit, not the agent:** 43 of the 87
+   failed attempts across all 16 runs: 28 rate-limit errors and API timeouts, plus 15 time-limit
+   stops. (Corrected on 2026-12-15; this first said 18 and 13.) On hard LiveCodeBench problems, the
    reasoning model thinks for 20,000–50,000 tokens, a single call takes more than 5 minutes,
    and the call times out.
 5. **The cache distorted two configurations.** `compact-mask` and `budget-60` reused about 50%
