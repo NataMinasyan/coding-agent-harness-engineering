@@ -1,6 +1,7 @@
 """Charts for the report and slides, from the same data as compare.py (no API calls).
 
-Writes analysis/out/fig_resolve_rates.png, fig_paired_diff.png, fig_failures.png.
+Writes analysis/out/fig_resolve_rates.png, fig_paired_diff.png, fig_failures.png,
+fig_format_errors.png.
 """
 
 from __future__ import annotations
@@ -161,6 +162,32 @@ def fig_failures(runs) -> None:
     plt.close(fig)
 
 
+def fig_format_errors(runs) -> None:
+    """Tasks (out of 80) with at least one answer rejected as badly formatted."""
+    order = _configs()
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    for y, (m, h, _) in enumerate(order):
+        rows = [r for ts in TASK_SETS for r in runs.get((ts, m, h), {}).values()]
+        n = sum(1 for r in rows if (r.get("format_errors") or 0) > 0)
+        color = "#9c9c9c" if m == "nemotron-ultra" else SERIES[0]
+        ax.barh(y, n, color=color, height=0.62)
+        ax.text(n + 0.8, y, str(n), va="center", fontsize=9, color=TEXT_2)
+    ax.set_yticks(range(len(order)), [lbl for _, _, lbl in order])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 80)
+    ax.set_xlabel("tasks with at least one badly formatted answer, out of 80")
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="y", length=0)
+    ax.set_title("Format errors: tools and scratchpad raise them, a planning step lowers them",
+                 loc="left", fontsize=12, color=TEXT)
+    fig.text(0.0, -0.11, "A rejected answer has no bash block or several; the agent usually "
+             "recovers, and a task fails only after 3 in a row.\n" + FOOTNOTE,
+             fontsize=8.5, color=TEXT_2)
+    fig.savefig(OUT / "fig_format_errors.png")
+    plt.close(fig)
+
+
 def main() -> int:
     runs = load_runs()
     rng = random.Random(SEED)
@@ -168,7 +195,9 @@ def main() -> int:
     fig_resolve_rates(config_table(runs, rng))
     fig_paired_diff(paired_table(runs, rng))
     fig_failures(runs)
-    print(f"Wrote {OUT.name}/fig_resolve_rates.png, fig_paired_diff.png, fig_failures.png")
+    fig_format_errors(runs)
+    print(f"Wrote {OUT.name}/fig_resolve_rates.png, fig_paired_diff.png, fig_failures.png, "
+          "fig_format_errors.png")
     return 0
 
 

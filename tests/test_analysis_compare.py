@@ -65,3 +65,20 @@ def test_load_runs_reads_compaction_events_from_trajectories(tmp_path):
 
     (config,) = compare.config_table(runs, random.Random(0))
     assert (config["tasks"], config["resolved"], config["compaction_triggered"]) == (2, 1, 1)
+
+
+def test_load_runs_counts_format_errors(tmp_path):
+    run = tmp_path / "2026-01-01_m_h_fixtures_run1"
+    (run / "trajectories").mkdir(parents=True)
+    (run / "results.jsonl").write_text(json.dumps(row("a", True)) + "\n" + json.dumps(row("b", True)) + "\n")
+    rejected = {"role": "user", "content": "Format error: Expected exactly 1 action, found 0."}
+    normal = {"role": "user", "content": "<returncode>0</returncode>"}
+    quoted = {"role": "assistant", "content": "Format error: is what I would get"}  # not the harness
+    for tid, msgs in (("a", [normal, rejected, normal, rejected]), ("b", [normal, quoted])):
+        with gzip.open(run / "trajectories" / f"{tid}.json.gz", "wt") as f:
+            json.dump({"info": {}, "messages": msgs}, f)
+
+    by_task = compare.load_runs(tmp_path)[("fixtures", "m", "h")]
+    assert by_task["a"]["format_errors"] == 2
+    assert by_task["b"]["format_errors"] == 0
+    assert by_task["a"]["compaction_triggered"] is None

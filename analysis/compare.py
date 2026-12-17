@@ -69,7 +69,10 @@ def is_infra(row: dict) -> bool:
 def load_runs(results_dir: Path = RESULTS) -> dict[tuple, dict[str, dict]]:
     """{(task_set, model, harness): {task_id: row}} for run 1 (the only run per configuration).
 
-    Each row also gets `compaction_triggered` (True/False for compaction harnesses, else None).
+    Each row also gets, from its trajectory:
+      compaction_triggered  True/False for compaction harnesses, else None
+      format_errors         how many answers the harness rejected as badly formatted (None if
+                            the trajectory is missing)
     """
     runs: dict[tuple, dict[str, dict]] = defaultdict(dict)
     for f in sorted(results_dir.glob("*/results.jsonl")):  # skips results/_smoke/
@@ -77,20 +80,27 @@ def load_runs(results_dir: Path = RESULTS) -> dict[tuple, dict[str, dict]]:
             if not line.strip():
                 continue
             row = json.loads(line)
-            row["compaction_triggered"] = _compaction_triggered(f.parent, row["task_id"])
+            row["compaction_triggered"], row["format_errors"] = _trajectory_facts(f.parent, row["task_id"])
             runs[(row["task_set"], row["model"], row["harness"])][row["task_id"]] = row
     return dict(runs)
 
 
-def _compaction_triggered(run_dir: Path, task_id: str) -> bool | None:
+FORMAT_ERROR_PREFIX = "Format error"  # start of format_error_template in configs/harness/baseline.yaml
+
+
+def _trajectory_facts(run_dir: Path, task_id: str) -> tuple[bool | None, int | None]:
     path = run_dir / "trajectories" / f"{task_id}.json.gz"
     if not path.exists():
-        return None
+        return None, None
     with gzip.open(path) as f:
-        info = json.load(f).get("info", {})
-    if "compaction" not in info:
-        return None
-    return bool(info["compaction"].get("events"))
+        traj = json.load(f)
+    info = traj.get("info", {})
+    compaction = bool(info["compaction"].get("events")) if "compaction" in info else None
+    format_errors = sum(
+        1 for m in traj.get("messages", [])
+        if m.get("role") == "user" and str(m.get("content") or "").startswith(FORMAT_ERROR_PREFIX)
+    )
+    return compaction, format_errors
 
 
 # --- statistics -----------------------------------------------------------------------------

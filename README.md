@@ -57,7 +57,7 @@ results/<date>_<model>_<harness>_<tasks>_run<k>/
 | `tasks/livecodebench/` | date window + frozen problem id list; data via `uv run python scripts/livecodebench.py fetch` |
 | `analysis/summarize.py` | resolve rates with 95% bootstrap CIs, cost, failure mix |
 | `analysis/compare.py` | paired comparisons vs. the baseline, API-failure labels, cost per configuration |
-| `analysis/plots.py` | the three charts in `analysis/out/` |
+| `analysis/plots.py` | the four charts in `analysis/out/` (resolve rates, paired differences, failures, format errors) |
 | `analysis/out/` | generated tables (`configs.csv`, `paired.csv`, `failures.csv`, `analysis.md`) and charts |
 | `results/` | every run: metadata, one row per task, full trajectories |
 | `docs/` | ADR, experiment runbook, error analysis, team notes |
